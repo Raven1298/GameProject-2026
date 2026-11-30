@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 
@@ -17,6 +19,7 @@ public class GameManager : MonoBehaviour
     string run;
     int runSpeed;
     public string lastscene = "";
+    public string currentScene;
     
     public void Start()
     {
@@ -28,7 +31,15 @@ public class GameManager : MonoBehaviour
             playerFound = true;
         }
         inventoryManager = FindAnyObjectByType<InventoryManager>();
+        currentScene = SceneManager.GetActiveScene().name;
+
     }
+    void Update()
+    {
+        
+        if(Keyboard.current.escapeKey.wasPressedThisFrame){AddMap();}
+    }
+
 
     
     public void changeVolume(float v)
@@ -68,7 +79,6 @@ public class GameManager : MonoBehaviour
     }
     public void FindPlayer()
     {
-
         Player = GameObject.FindWithTag("Player");
         if(Player!=null)
         {   
@@ -84,6 +94,15 @@ public class GameManager : MonoBehaviour
 
     public void LastScene(string name)
     {lastscene = name;}
+
+    public void CurrentScene(string name)
+    {currentScene = name;}
+
+    public string GetLastScene()
+    {return lastscene;}
+
+    public string GetCurrentScene()
+    {return currentScene;}
 
     public float GetMove()
     {
