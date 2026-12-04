@@ -8,6 +8,8 @@ public class GameManager : MonoBehaviour
 {
     
     private GameObject Player;
+    public bool map = false;
+    private GameObject spawnedClone;
     [SerializeField] bool playerFound = false;
     private playerMovement move;
     private Rigidbody2D rb;
@@ -37,7 +39,17 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         
-        if(Keyboard.current.escapeKey.wasPressedThisFrame){AddMap();}
+        if (Keyboard.current.qKey.wasPressedThisFrame)
+    {
+        if (!map)
+        {
+            AddMap();
+        }
+        else
+        {
+            RemoveMap();
+        }
+    }
     }
 
 
@@ -146,9 +158,21 @@ public class GameManager : MonoBehaviour
 
     public void AddMap()
     {
-        Instantiate(Map);
+        // Safety check so you never accidentally spawn two maps
+    if (spawnedClone == null)
+    {
+        spawnedClone = Instantiate(Map);
+        map = true;
     }
-
+    }
+    public void RemoveMap()
+    {
+        if (spawnedClone != null)
+        {
+            Destroy(spawnedClone);
+        }
+        map = false;
+    }
     
 
 

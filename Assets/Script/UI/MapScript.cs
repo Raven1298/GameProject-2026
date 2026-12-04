@@ -13,7 +13,7 @@ public class MapScript : MonoBehaviour
         gameManager = FindAnyObjectByType<GameManager>();
         currentScene = gameManager.GetCurrentScene();
         PlayerIcon = GameObject.Find("");
-        SetPlayerIcon(currentScene, PlayerIcon);
+        //SetPlayerIcon(currentScene, PlayerIcon);
     }
 
     void SetPlayerIcon(string scene, GameObject PlayerIcon)
