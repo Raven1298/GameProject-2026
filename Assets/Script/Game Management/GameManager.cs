@@ -43,6 +43,7 @@ public class GameManager : MonoBehaviour
     {
         if (!map)
         {
+            
             AddMap();
         }
         else
@@ -114,7 +115,10 @@ public class GameManager : MonoBehaviour
     {return lastscene;}
 
     public string GetCurrentScene()
-    {return currentScene;}
+    {
+        currentScene = SceneManager.GetActiveScene().name;
+        return currentScene;
+    }
 
     public float GetMove()
     {
