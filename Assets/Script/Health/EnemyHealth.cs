@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.UIElements;
+
 
 public class EnemyHealth : MonoBehaviour, IDamage
 {
@@ -24,7 +24,11 @@ public class EnemyHealth : MonoBehaviour, IDamage
         HasTakenDamage = true;
         
         currentHealth -= damageAmount;
-        //SoundManager.PlaySound(SoundType.enemyHurt, .2f);
+        if(gameObject.name != "BreakableWall")
+        {
+            SoundManager.PlaySound(SoundType.enemyHurt, .2f);
+        }
+        
         
         if(currentHealth <= 0){
             Die();

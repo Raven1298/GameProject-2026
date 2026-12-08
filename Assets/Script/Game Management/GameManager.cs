@@ -1,22 +1,27 @@
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 
 public class GameManager : MonoBehaviour
 {
     
     private GameObject Player;
-    [SerializeField]bool playerFound = false;
+    public bool map = false;
+    private GameObject spawnedClone;
+    [SerializeField] bool playerFound = false;
     private playerMovement move;
     private Rigidbody2D rb;
     private InventoryManager inventoryManager;
+    [SerializeField] private GameObject Map;
     public float volume = 1;
     string up;
     string down;
     string run;
     int runSpeed;
-
     public string lastscene = "";
+    public string currentScene;
     
     public void Start()
     {
@@ -28,14 +33,33 @@ public class GameManager : MonoBehaviour
             playerFound = true;
         }
         inventoryManager = FindAnyObjectByType<InventoryManager>();
+        currentScene = SceneManager.GetActiveScene().name;
 
     }
+    void Update()
+    {
+        
+        if (Keyboard.current.qKey.wasPressedThisFrame)
+    {
+        if (!map)
+        {
+            
+            AddMap();
+        }
+        else
+        {
+            RemoveMap();
+        }
+    }
+    }
+
 
     
     public void changeVolume(float v)
     {
-    volume = v;
+        volume = v;
     }
+
     public void changeWalkSpeed(int s)
     {
          if(Player != null)
@@ -60,7 +84,6 @@ public class GameManager : MonoBehaviour
     {
         if(Player != null)
          {
-          Debug.Log("GameManager!");
           move = Player.GetComponent<playerMovement>();
           rb = Player.GetComponent<Rigidbody2D>();
           move.jumpForce = j;
@@ -69,7 +92,6 @@ public class GameManager : MonoBehaviour
     }
     public void FindPlayer()
     {
-
         Player = GameObject.FindWithTag("Player");
         if(Player!=null)
         {   
@@ -84,9 +106,18 @@ public class GameManager : MonoBehaviour
     }
 
     public void LastScene(string name)
+    {lastscene = name;}
+
+    public void CurrentScene(string name)
+    {currentScene = name;}
+
+    public string GetLastScene()
+    {return lastscene;}
+
+    public string GetCurrentScene()
     {
-            lastscene = name;
-            Debug.Log(lastscene);
+        currentScene = SceneManager.GetActiveScene().name;
+        return currentScene;
     }
 
     public float GetMove()
@@ -111,6 +142,17 @@ public class GameManager : MonoBehaviour
           return 7;  
         }
     }
+     public float GetJumpPower()
+    {
+        if(move!=null)
+        {
+        return move.jumpForce;
+        }
+        else
+        {
+          return 7;  
+        }
+    }
 
     public void ClearInventory()
     {
@@ -118,7 +160,24 @@ public class GameManager : MonoBehaviour
         inventoryManager.RemoveInventory();
     }
 
-
+    public void AddMap()
+    {
+        // Safety check so you never accidentally spawn two maps
+    if (spawnedClone == null)
+    {
+        spawnedClone = Instantiate(Map);
+        map = true;
+    }
+    }
+    public void RemoveMap()
+    {
+        if (spawnedClone != null)
+        {
+            Destroy(spawnedClone);
+        }
+        map = false;
+    }
+    
 
 
 }
