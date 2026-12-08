@@ -27,11 +27,9 @@ public class SceneController : MonoBehaviour
         sceneFade = GetComponentInChildren<SceneFade>();
 
         
-        if(gameManager != null)
+        if(gameManager != null && gameManager.IsPlayerFound() == false)
         {
-            gameManager.CurrentScene(currentScene);
-            if(gameManager.IsPlayerFound() == false)
-                gameManager.FindPlayer();
+            gameManager.FindPlayer();
         }
         if (vcam != null && Player != null)
         {
