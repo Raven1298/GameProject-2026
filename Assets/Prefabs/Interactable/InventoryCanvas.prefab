@@ -219,6 +219,7 @@ GameObject:
   - component: {fileID: 7935812990032228503}
   - component: {fileID: 5891206349467088734}
   - component: {fileID: 7131245891973577219}
+  - component: {fileID: 7110615544333012770}
   m_Layer: 5
   m_Name: InventoryCanvas
   m_TagString: Untagged
@@ -354,6 +355,7 @@ MonoBehaviour:
   - {fileID: 6467340907909075294}
   - {fileID: 1036622980239232251}
   - {fileID: 1084856670445226119}
+  uiAnimation: {fileID: 7110615544333012770}
 --- !u!114 &7131245891973577219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -367,6 +369,49 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DontDestroy
   objectIndex: 1
+--- !u!114 &7110615544333012770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 695430497347248858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94484675bf5077048b1f8ab78528662c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIAnimation
+  window: {fileID: 6710033642134703799}
+  windowRectTransform: {fileID: 677095745013463179}
+  windowCanvasGroup: {fileID: 5403821677398009391}
+  openDirection: 0
+  closeDirection: 0
+  distanceToAnimate: {x: 100, y: 100}
+  easingCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  animationDuration: 0.5
 --- !u!1 &2331416556466691923
 GameObject:
   m_ObjectHideFlags: 0
@@ -861,6 +906,7 @@ GameObject:
   - component: {fileID: 856121544458244223}
   - component: {fileID: 1768000715696660530}
   - component: {fileID: 1885455842293775051}
+  - component: {fileID: 5403821677398009391}
   m_Layer: 5
   m_Name: InventoryMenu
   m_TagString: Untagged
@@ -886,7 +932,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -2.133789, y: -11.818207}
+  m_AnchoredPosition: {x: -2.133789, y: -11.818237}
   m_SizeDelta: {x: -95.7323, y: -56.3635}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &856121544458244223
@@ -910,7 +956,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.15686275}
+  m_Color: {r: 0.94716984, g: 0.60761845, b: 0.8655682, a: 0.1764706}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -953,6 +999,18 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!225 &5403821677398009391
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6710033642134703799}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 1
 --- !u!1001 &180655439835796698
 PrefabInstance:
   m_ObjectHideFlags: 0
