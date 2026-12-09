@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 
 public class HealthChange : MonoBehaviour
@@ -26,10 +27,17 @@ public class HealthChange : MonoBehaviour
 [SerializeField] private GameObject canvasPrefab;
 
 private PlayerHealth playerHealthScript;
+ private int lastHealth;
+private Coroutine h1Flash, h2Flash, h3Flash;
 private GameObject DeathScreen; 
 
 private bool on;
 [SerializeField] private UIAnimation uiAnimation;
+
+
+ [Header("Flash Settings")]
+[SerializeField] private Color flashColor = Color.red;
+[SerializeField] private float flashDuration = 0.15f;
 
 
 void Start()
@@ -38,7 +46,7 @@ on = true;
 GameObject Player = GameObject.FindWithTag("Player");
 playerHealthScript = Player.GetComponent<PlayerHealth>();
 health = playerHealthScript.health;   
-//DeathScreen = GameObject.FindWithTag("Death");
+lastHealth = health;
 }
 
 
@@ -46,6 +54,17 @@ void Update()
 {
 
     health = playerHealthScript.health;   
+
+    if (health == lastHealth) return;
+
+    bool tookDamage = health < lastHealth;
+    lastHealth = health;
+
+
+    Sprite prevH1 = H1.sprite;
+    Sprite prevH2 = H2.sprite;
+    Sprite prevH3 = H3.sprite;
+
 
     if(health>=12)
     {
@@ -139,8 +158,52 @@ void Update()
     }
 
 
+    if (tookDamage)
+        {
+            if (H1.sprite != prevH1) TriggerFlash(H1, ref h1Flash);
+            if (H2.sprite != prevH2) TriggerFlash(H2, ref h2Flash);
+            if (H3.sprite != prevH3) TriggerFlash(H3, ref h3Flash);
+        }
+
 
 }
+
+
+
+ private void TriggerFlash(Image heart, ref Coroutine flashRoutine)
+    {
+        if (flashRoutine != null) StopCoroutine(flashRoutine);
+        flashRoutine = StartCoroutine(FlashRed(heart));
+    }
+
+    private IEnumerator FlashRed(Image heart)
+    {
+       RectTransform rect = heart.rectTransform;
+        Vector3 originalScale = Vector3.one;
+        Vector2 originalPos = rect.anchoredPosition;
+
+        heart.color = flashColor;
+        float elapsed = 0f;
+
+        while (elapsed < flashDuration)
+        {
+            float t = elapsed / flashDuration;
+
+            heart.color = Color.Lerp(flashColor, Color.white, t);
+
+            rect.localScale = Vector3.Lerp(originalScale * 0.8f, originalScale, t);
+
+            float shakeX = Mathf.Sin(t * Mathf.PI * 6f) * (1f - t) * 5f;
+            rect.anchoredPosition = originalPos + new Vector2(shakeX, 0f);
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        heart.color = Color.white;
+        rect.localScale = originalScale;
+        rect.anchoredPosition = originalPos;
+    }
 
 
     public void ToggleHUDImages()
