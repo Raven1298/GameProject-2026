@@ -1,27 +1,22 @@
+using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 
 public class GameManager : MonoBehaviour
 {
     
     private GameObject Player;
-    public bool map = false;
-    private GameObject spawnedClone;
-    [SerializeField] bool playerFound = false;
+    [SerializeField]bool playerFound = false;
     private playerMovement move;
     private Rigidbody2D rb;
     private InventoryManager inventoryManager;
-    [SerializeField] private GameObject Map;
     public float volume = 1;
     string up;
     string down;
     string run;
     int runSpeed;
+
     public string lastscene = "";
-    public string currentScene;
     
     public void Start()
     {
@@ -33,26 +28,7 @@ public class GameManager : MonoBehaviour
             playerFound = true;
         }
         inventoryManager = FindAnyObjectByType<InventoryManager>();
-        currentScene = SceneManager.GetActiveScene().name;
-
     }
-    void Update()
-    {
-        
-        if (Keyboard.current.qKey.wasPressedThisFrame)
-    {
-        if (!map)
-        {
-            
-            AddMap();
-        }
-        else
-        {
-            RemoveMap();
-        }
-    }
-    }
-
 
     
     public void changeVolume(float v)
@@ -92,6 +68,7 @@ public class GameManager : MonoBehaviour
     }
     public void FindPlayer()
     {
+
         Player = GameObject.FindWithTag("Player");
         if(Player!=null)
         {   
@@ -106,18 +83,8 @@ public class GameManager : MonoBehaviour
     }
 
     public void LastScene(string name)
-    {lastscene = name;}
-
-    public void CurrentScene(string name)
-    {currentScene = name;}
-
-    public string GetLastScene()
-    {return lastscene;}
-
-    public string GetCurrentScene()
     {
-        currentScene = SceneManager.GetActiveScene().name;
-        return currentScene;
+            lastscene = name;
     }
 
     public float GetMove()
@@ -160,24 +127,7 @@ public class GameManager : MonoBehaviour
         inventoryManager.RemoveInventory();
     }
 
-    public void AddMap()
-    {
-        // Safety check so you never accidentally spawn two maps
-    if (spawnedClone == null)
-    {
-        spawnedClone = Instantiate(Map);
-        map = true;
-    }
-    }
-    public void RemoveMap()
-    {
-        if (spawnedClone != null)
-        {
-            Destroy(spawnedClone);
-        }
-        map = false;
-    }
-    
+
 
 
 }

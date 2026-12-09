@@ -665,17 +665,37 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1356045731566408086, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Size.x
+      value: 1.4367805
+      objectReference: {fileID: 0}
+    - target: {fileID: 1356045731566408086, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Size.y
+      value: 2.0656252
+      objectReference: {fileID: 0}
+    - target: {fileID: 1356045731566408086, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.030812621
+      objectReference: {fileID: 0}
+    - target: {fileID: 1356045731566408086, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.1797339
+      objectReference: {fileID: 0}
+    - target: {fileID: 1909346347294610681, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2514148577627445054, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2514148577627445054, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2514148577627445054, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.101409994
+      value: 1.0141
       objectReference: {fileID: 0}
     - target: {fileID: 2514148577627445054, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -720,6 +740,22 @@ PrefabInstance:
     - target: {fileID: 3983424228044205802, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
       propertyPath: m_Name
       value: Character
+      objectReference: {fileID: 0}
+    - target: {fileID: 4845205852513119503, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Size.x
+      value: 1.4367805
+      objectReference: {fileID: 0}
+    - target: {fileID: 4845205852513119503, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Size.y
+      value: 2.0656252
+      objectReference: {fileID: 0}
+    - target: {fileID: 4845205852513119503, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.030812621
+      objectReference: {fileID: 0}
+    - target: {fileID: 4845205852513119503, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.1797339
       objectReference: {fileID: 0}
     - target: {fileID: 9020637172914550091, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
       propertyPath: jumpForce
@@ -1180,6 +1216,12 @@ MonoBehaviour:
   - name: enemyHurt
     _sounds:
     - {fileID: 8300000, guid: b59200042fa88bb4c93f33c318847b0d, type: 3}
+  - name: startMusic
+    _sounds: []
+  - name: battleMusic
+    _sounds: []
+  - name: bakeryMusic
+    _sounds: []
 --- !u!82 &1583438028
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1553,11 +1595,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6037742812735990216, guid: 0dae294da1e4f454cb26d91a2095e2cd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.652008
+      value: 7.297208
       objectReference: {fileID: 0}
     - target: {fileID: 6037742812735990216, guid: 0dae294da1e4f454cb26d91a2095e2cd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.48906004
+      value: 0.49057007
       objectReference: {fileID: 0}
     - target: {fileID: 6233080743285142932, guid: 0dae294da1e4f454cb26d91a2095e2cd, type: 3}
       propertyPath: m_LocalPosition.x
