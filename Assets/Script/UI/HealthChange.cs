@@ -29,6 +29,8 @@ private PlayerHealth playerHealthScript;
 private GameObject DeathScreen; 
 
 private bool on;
+[SerializeField] private UIAnimation uiAnimation;
+
 
 void Start()
 {
@@ -145,18 +147,12 @@ void Update()
     {
         if(on == true)
         {
-        H1.gameObject.SetActive(false); 
-        H2.gameObject.SetActive(false); 
-        H3.gameObject.SetActive(false); 
-        Claire.gameObject.SetActive(false);
+        uiAnimation.CloseWindow();
         on = false;
         }
         else if(on == false)
         {
-        H1.gameObject.SetActive(true); 
-        H2.gameObject.SetActive(true); 
-        H3.gameObject.SetActive(true); 
-        Claire.gameObject.SetActive(true);
+        uiAnimation.OpenWindow();
         on = true;
 
         }
