@@ -10,6 +10,7 @@ public class InventoryManager : MonoBehaviour
     [SerializeField] private UIAnimation uiAnimation;
 
     private HealthChange health;
+    public ItemSO[] itemSOs;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -45,12 +46,30 @@ public class InventoryManager : MonoBehaviour
 
     }
 
+    public bool UseItem(string itemName)
+    {
+        for(int i = 0; i< itemSOs.Length; i++)
+        {
+            if(itemSOs[i].itemName == itemName)
+            {
+                bool usable = itemSOs[i].UseItem();
+                return usable;
+            }
+
+        }
+        return false;
+
+
+    }
+
+
     public int AddItem(string itemName, int quantity, Sprite itemSprite, string itemDescription)
     {
         for(int i = 0; i < itemSlot.Length; i++)
         {
             if(itemSlot[i].isFull == false && itemSlot[i].itemName == itemName || itemSlot[i].quantity == 0)
             {
+                Debug.Log("Iventory Manager" + quantity);
                 int leftOverItems = itemSlot[i].AddItem(itemName, quantity, itemSprite, itemDescription);
                 if(leftOverItems > 0)
                      leftOverItems = AddItem(itemName, leftOverItems, itemSprite, itemDescription);

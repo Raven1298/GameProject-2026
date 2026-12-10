@@ -10,6 +10,8 @@ public class PauseScreenScript : MonoBehaviour
     [SerializeField] private SceneController sceneController;
     private InventoryManager inventoryManager;
 
+    [SerializeField] private UIAnimation uiAnimation;
+
 
     void Start()
     {
@@ -24,6 +26,7 @@ public class PauseScreenScript : MonoBehaviour
         if(Keyboard.current.escapeKey.wasPressedThisFrame && SceneManager.GetActiveScene().name != "Settings")
         {
             paused = TogglePause();
+            
 
         }
     }
@@ -34,14 +37,18 @@ public class PauseScreenScript : MonoBehaviour
         if(Time.timeScale == 0f) //Unpauses the Game
 		{
 			Time.timeScale = 1f;
+            //uiAnimation.CloseWindow();
             ChildObject.SetActive(false);
+            Debug.Log("Paused");
 			return(false);
+            
             
 		}
 		else  //Pauses the Game
 		{
 			Time.timeScale = 0f;
             ChildObject.SetActive(true);
+            //uiAnimation.OpenWindow();
             if(inventoryManager!=null)
             inventoryManager.Inventory.SetActive(false);
 			return(true);	

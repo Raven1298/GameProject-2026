@@ -356,6 +356,8 @@ MonoBehaviour:
   - {fileID: 1036622980239232251}
   - {fileID: 1084856670445226119}
   uiAnimation: {fileID: 7110615544333012770}
+  itemSOs:
+  - {fileID: 11400000, guid: be68c140884b32a4a816d8d8fa2b7e61, type: 2}
 --- !u!114 &7131245891973577219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -412,6 +414,12 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   animationDuration: 0.5
+  _isOpen: 0
+  displayGizmos: 1
+  gizmoHandler: 0
+  gizmoOpenColor: {r: 0, g: 1, b: 0, a: 1}
+  gizmoCloseColor: {r: 1, g: 0, b: 0, a: 1}
+  gizmoInitalLocationColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
 --- !u!1 &2331416556466691923
 GameObject:
   m_ObjectHideFlags: 0
@@ -932,7 +940,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -2.133789, y: -11.818237}
+  m_AnchoredPosition: {x: -2.133789, y: -11.818222}
   m_SizeDelta: {x: -95.7323, y: -56.3635}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &856121544458244223
