@@ -55,7 +55,8 @@ public int AddItem(string itemName, int quantity, Sprite itemSprite, string item
         this.itemDescription = itemDescription;
 
         //Update Quantity
-        this.quantity += quantity;
+        this.quantity += this.quantity;
+        Debug.Log("Item Slot" + quantity);
         if (this.quantity >= MaxNumberOfItems)
         {
             quantityText.text = MaxNumberOfItems.ToString();
@@ -94,14 +95,32 @@ public int AddItem(string itemName, int quantity, Sprite itemSprite, string item
 
     public void OnLeftClick()
     {
-        inventoryManager.DeselectAllSlots();
-        selectedShader.SetActive(true);
-        ThisItemIsSelected = true;
-        ItemDescriptionNameText.text = itemName;
-        ItemDescriptionText.text = itemDescription;
-        ItemDescriptionImage.sprite = itemSprite;
+        if(ThisItemIsSelected)
+        {
+            bool usable = inventoryManager.UseItem(itemName);
+            if(usable == true)
+            {
+                this.quantity-=1;
+                this.quantityText.text = this.quantity.ToString();
+                if(this.quantity <=0)
+                {
+                    RemoveItem();
+                }
+            }   
+        }
+        else
+        {
+            inventoryManager.DeselectAllSlots();
+            selectedShader.SetActive(true);
+            ThisItemIsSelected = true;
+            ItemDescriptionNameText.text = itemName;
+            ItemDescriptionText.text = itemDescription;
+            ItemDescriptionImage.sprite = itemSprite;
+        }
     }
 
+
+  
     public void OnRightClick()
     {
         

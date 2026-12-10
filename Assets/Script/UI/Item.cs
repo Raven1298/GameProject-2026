@@ -2,9 +2,6 @@ using UnityEngine;
 
 public class Item : MonoBehaviour
 {
-
-
-
     [SerializeField] private string itemName;
     [SerializeField] private int quantity;
     [SerializeField] private Sprite sprite;
@@ -22,6 +19,7 @@ public class Item : MonoBehaviour
     {
         if(collision.gameObject.tag == "Player")
         {
+            Debug.Log("Item Script" + quantity);
             int leftOverItems = inventoryManager.AddItem(itemName, quantity, sprite, itemDescription);
             if(leftOverItems<=0)
                 Destroy(gameObject);

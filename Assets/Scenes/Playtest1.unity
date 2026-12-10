@@ -2266,10 +2266,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8f787c81e81bf245bd518d1a3415a8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemName: Empty
-  quantity: 4
-  sprite: {fileID: 3791208308290148585, guid: 890f9c01f32c9b848887062a769daa63, type: 3}
-  itemDescription: An empty heart, through trials and tribulations it has lost it's glow.
+  itemName: Sushi
+  quantity: 3
+  sprite: {fileID: -817860582627188661, guid: 63f4ff18053957c47a1644a52b8975e5, type: 3}
+  itemDescription: Sushi Yum!
 --- !u!50 &807379164
 Rigidbody2D:
   serializedVersion: 5

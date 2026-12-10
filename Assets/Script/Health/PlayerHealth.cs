@@ -42,4 +42,14 @@ public class PlayerHealth : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
+    public void Heal(int amount)
+    {
+        if(amount < (maxHealth - health ))
+        health += amount;
+        else
+        health = maxHealth;
+    }
+
+
 }
