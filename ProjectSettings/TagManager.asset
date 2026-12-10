@@ -7,6 +7,7 @@ TagManager:
   - Death
   - Hitbox
   - DashPowerUp
+  - WallJumpPowerUp
   layers:
   - Default
   - TransparentFX

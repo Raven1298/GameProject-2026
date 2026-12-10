@@ -33,9 +33,11 @@ public class playerMovement : MonoBehaviour
     private float wallJumpCounter;
     private float wallJumpDuration = 0.4f;
     private Vector2 wallJumpPower = new Vector2(4f, 12f);
+    public bool hasWallJump = false;
 
     [SerializeField] private LayerMask wallLayer;
     [SerializeField] private Transform WallCheck;
+    //[SerializeField] private Transform WallCheck2;
 
     // Update is called once per frame
     void Update(){
@@ -105,8 +107,12 @@ public class playerMovement : MonoBehaviour
             return Physics2D.OverlapCircle(GroundCheck.position, groundCheckRadius, groundLayer);
         }
 
-        WallSlide();
-        WallJump();
+        if (hasWallJump)
+        {
+            WallSlide();
+            WallJump();
+        }
+       
     }
 
     
@@ -148,6 +154,12 @@ public class playerMovement : MonoBehaviour
             hasDash = true;
             Destroy(other.gameObject);
         }
+        if (other.gameObject.CompareTag("WallJumpPowerUp"))
+        {
+            hasWallJump = true;
+            Destroy(other.gameObject);
+        }
+        
     }
     
     
@@ -190,14 +202,16 @@ public class playerMovement : MonoBehaviour
             isWallJumping = true;
             rb.linearVelocity = new Vector2(wallJumpingDirection * wallJumpPower.x, wallJumpPower.y);
             wallJumpCounter = 0f;
+            
+            if(transform.localScale.x != wallJumpingDirection)
+                {
+                    Vector3 localScale = transform.localScale;
+                    localScale.x *= -1f;
+                    transform.localScale = localScale;
+                }
         }
 
-        if(transform.localScale.x != wallJumpingDirection)
-        {
-            Vector3 localScale = transform.localScale;
-            localScale.x *= -1f;
-            transform.localScale = localScale;
-        }
+        
 
         Invoke(nameof(stopWallJump), wallJumpDuration);
     }
