@@ -35,7 +35,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1811, y: 1094.5}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4629618460384516350
 CanvasRenderer:
@@ -211,7 +211,7 @@ MonoBehaviour:
   windowCanvasGroup: {fileID: 7720306926377059116}
   openDirection: 0
   closeDirection: 0
-  distanceToAnimate: {x: 100, y: 100}
+  distanceToAnimate: {x: 900, y: 100}
   easingCurve:
     serializedVersion: 2
     m_Curve:
@@ -236,7 +236,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  animationDuration: 0.1
+  animationDuration: 0.6
   _isOpen: 0
   displayGizmos: 1
   gizmoHandler: 0
@@ -278,10 +278,10 @@ RectTransform:
   - {fileID: 4721802978988288798}
   m_Father: {fileID: 1961233316707521552}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1362321283763598420
 CanvasRenderer:

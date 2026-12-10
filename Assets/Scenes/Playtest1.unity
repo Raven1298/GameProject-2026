@@ -259,6 +259,56 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9184853102773603154, guid: e3358be22b9d7a94582e81a7ee004956, type: 3}
   m_PrefabInstance: {fileID: 177717839}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &180363780
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 180363782}
+  - component: {fileID: 180363781}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &180363781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 180363780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d772a11530e0ebc48ae38957595680cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  map: 0
+  playerFound: 0
+  Map: {fileID: 780049729936604849, guid: 644b18f5abbbb6e459c3b6be6faed303, type: 3}
+  volume: 1
+  lastscene: 
+  currentScene: 
+--- !u!4 &180363782
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 180363780}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.64407, y: -9.96823, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &305720498
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -270,6 +320,34 @@ PrefabInstance:
     - target: {fileID: -4412603429184742380, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
       propertyPath: health
       value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1356045731566408086, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Size.x
+      value: 1.4367805
+      objectReference: {fileID: 0}
+    - target: {fileID: 1356045731566408086, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Size.y
+      value: 2.0656252
+      objectReference: {fileID: 0}
+    - target: {fileID: 1356045731566408086, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.030812621
+      objectReference: {fileID: 0}
+    - target: {fileID: 1356045731566408086, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.1797339
+      objectReference: {fileID: 0}
+    - target: {fileID: 2514148577627445054, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2514148577627445054, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2514148577627445054, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.7098699
       objectReference: {fileID: 0}
     - target: {fileID: 2514148577627445054, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -314,6 +392,30 @@ PrefabInstance:
     - target: {fileID: 3983424228044205802, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
       propertyPath: m_Name
       value: Character
+      objectReference: {fileID: 0}
+    - target: {fileID: 4845205852513119503, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Size.x
+      value: 1.4367805
+      objectReference: {fileID: 0}
+    - target: {fileID: 4845205852513119503, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Size.y
+      value: 2.0656252
+      objectReference: {fileID: 0}
+    - target: {fileID: 4845205852513119503, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.030812621
+      objectReference: {fileID: 0}
+    - target: {fileID: 4845205852513119503, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.1797339
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105994073169824566, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105994073169824566, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2164,10 +2266,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8f787c81e81bf245bd518d1a3415a8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemName: Empty
-  quantity: 4
-  sprite: {fileID: 3791208308290148585, guid: 890f9c01f32c9b848887062a769daa63, type: 3}
-  itemDescription: An empty heart, through trials and tribulations it has lost it's glow.
+  itemName: Sushi
+  quantity: 3
+  sprite: {fileID: -817860582627188661, guid: 63f4ff18053957c47a1644a52b8975e5, type: 3}
+  itemDescription: Sushi Yum!
 --- !u!50 &807379164
 Rigidbody2D:
   serializedVersion: 5
@@ -3891,7 +3993,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.42
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -4151,3 +4253,4 @@ SceneRoots:
   - {fileID: 1174912096}
   - {fileID: 3515546988254007015}
   - {fileID: 705096826}
+  - {fileID: 180363782}
