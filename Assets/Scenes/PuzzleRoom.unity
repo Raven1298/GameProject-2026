@@ -1839,9 +1839,21 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: -0.44933486
       objectReference: {fileID: 0}
+    - target: {fileID: 8105994073169824566, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.3606691
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105994073169824566, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.011522099
+      objectReference: {fileID: 0}
+    - target: {fileID: 9020637172914550091, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: jumpCD
+      value: 0.3
+      objectReference: {fileID: 0}
     - target: {fileID: 9020637172914550091, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
       propertyPath: dashSpeed
-      value: 15
+      value: 11
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4845205852513119503, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
