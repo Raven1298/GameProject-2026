@@ -23,6 +23,8 @@ public class playerMovement : MonoBehaviour
     private float dashCooldown = 2.5f;
     public bool hasDash = false;
     private bool isBlocking = false;
+    public float jumpCD = 0.3f;
+    private float jumpTime;
 
     // Update is called once per frame
     void Update(){
@@ -81,9 +83,10 @@ public class playerMovement : MonoBehaviour
         }
 
         //Jumping
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && !isBlocking){
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && !isBlocking && Time.time >= jumpTime){
             if(isGrounded()){
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+                jumpTime = Time.time + jumpCD;
             }
         }
 
