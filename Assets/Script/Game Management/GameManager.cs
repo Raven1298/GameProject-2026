@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
     int runSpeed;
     public string lastscene = "";
     public string currentScene;
+    public Vector2 playerSize = new Vector2(100f, 100f);
     
     public void Start()
     {
@@ -92,9 +93,16 @@ public class GameManager : MonoBehaviour
          } 
     }
 
-    public void ChangeSize()
+    public void ChangeSize(float scale)
     {
-        RectTransform size = Player.GetComponent<RectTransform>();
+        if(Player != null)
+        Player.transform.localScale = new Vector3(scale, scale, 1f);
+        else
+        {
+            FindPlayer();
+            if(Player!=null)
+                 Player.transform.localScale = new Vector3(scale, scale, 1f);
+        }
     }
     public void FindPlayer()
     {
