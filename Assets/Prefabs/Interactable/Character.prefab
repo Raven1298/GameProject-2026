@@ -129,6 +129,7 @@ MonoBehaviour:
   dashSpeed: 20
   dashTime: 0.1
   hasDash: 0
+  jumpCD: 0.3
 --- !u!61 &4845205852513119503
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -136,7 +137,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3983424228044205802}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -167,7 +168,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.52144563, y: 0.5870119}
-    oldSize: {x: 3.5919511, y: 5.1640625}
+    oldSize: {x: 1.4367805, y: 2.0656252}
     newSize: {x: 0.16, y: 0.16}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
