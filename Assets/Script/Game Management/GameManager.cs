@@ -1,3 +1,4 @@
+using System.Drawing;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -89,6 +90,11 @@ public class GameManager : MonoBehaviour
           move.jumpForce = j;
           rb.gravityScale = 2;
          } 
+    }
+
+    public void ChangeSize()
+    {
+        RectTransform size = Player.GetComponent<RectTransform>();
     }
     public void FindPlayer()
     {
