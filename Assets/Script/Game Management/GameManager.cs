@@ -82,14 +82,14 @@ public class GameManager : MonoBehaviour
           move.dashSpeed = s;
          }
     }
-    public void ChangeJumpHeight(int j)
+    public void ChangeJumpHeight(int j, float gravity)
     {
         if(Player != null)
          {
           move = Player.GetComponent<playerMovement>();
           rb = Player.GetComponent<Rigidbody2D>();
           move.jumpForce = j;
-          rb.gravityScale = 2;
+          rb.gravityScale = gravity;
          } 
     }
 
