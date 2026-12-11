@@ -55,7 +55,7 @@ public int AddItem(string itemName, int quantity, Sprite itemSprite, string item
         this.itemDescription = itemDescription;
 
         //Update Quantity
-        this.quantity += this.quantity;
+        this.quantity += quantity;
         Debug.Log("Item Slot" + quantity);
         if (this.quantity >= MaxNumberOfItems)
         {

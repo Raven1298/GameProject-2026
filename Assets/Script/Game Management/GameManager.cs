@@ -1,3 +1,4 @@
+using System.Drawing;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -22,6 +23,7 @@ public class GameManager : MonoBehaviour
     int runSpeed;
     public string lastscene = "";
     public string currentScene;
+    public Vector2 playerSize = new Vector2(100f, 100f);
     
     public void Start()
     {
@@ -89,6 +91,18 @@ public class GameManager : MonoBehaviour
           move.jumpForce = j;
           rb.gravityScale = 2;
          } 
+    }
+
+    public void ChangeSize(float scale)
+    {
+        if(Player != null)
+        Player.transform.localScale = new Vector3(scale, scale, 1f);
+        else
+        {
+            FindPlayer();
+            if(Player!=null)
+                 Player.transform.localScale = new Vector3(scale, scale, 1f);
+        }
     }
     public void FindPlayer()
     {

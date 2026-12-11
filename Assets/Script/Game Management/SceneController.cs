@@ -40,6 +40,7 @@ public class SceneController : MonoBehaviour
         if(currentScene == "PuzzleRoom")
         {
             gameManager.ChangeJumpHeight(12);
+            gameManager.ChangeSize(3);
         }
         
 

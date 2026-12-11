@@ -25,6 +25,12 @@ public class ItemSO: ScriptableObject
                 return true;
             }
         }
+        if(statToChange == StatToChange.speed)
+        {
+            
+
+
+        }
         return false;
     }
 
