@@ -7,11 +7,12 @@ TagManager:
   - Death
   - Hitbox
   - DashPowerUp
+  - WallJumpPowerUp
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Wall
   - Water
   - UI
   - Attackable
