@@ -129,10 +129,14 @@ MonoBehaviour:
   dashSpeed: 15
   dashTime: 0.1
   hasDash: 0
+  jumpCD: 0.3
+  hasWallJump: 0
+  sr: {fileID: 1909346347294610681}
   wallLayer:
     serializedVersion: 2
     m_Bits: 8
   WallCheck: {fileID: 4628073822144803013}
+  WallCheck2: {fileID: 7222905346135544318}
 --- !u!50 &5112397480204516563
 Rigidbody2D:
   serializedVersion: 5
@@ -329,7 +333,7 @@ Transform:
   m_GameObject: {fileID: 6948382324473184968}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.21, y: -0.1, z: 0}
+  m_LocalPosition: {x: -0.96, y: -0.1, z: 0}
   m_LocalScale: {x: 1.4921087, y: 0.92809045, z: 0.986096}
   m_ConstrainProportionsScale: 0
   m_Children: []
