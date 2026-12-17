@@ -36,7 +36,7 @@ public class PlayerHealth : MonoBehaviour
         {
             health -= damage;
         }
-        SoundManager.PlaySound(SoundType.playerHurt, .2f);
+        SoundManager.PlaySound(SoundType.playerHurt, .1f);
         if(health <= 0)
         {
             Destroy(gameObject);

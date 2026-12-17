@@ -26,7 +26,7 @@ public class EnemyHealth : MonoBehaviour, IDamage
         currentHealth -= damageAmount;
         if(gameObject.name != "BreakableWall")
         {
-            SoundManager.PlaySound(SoundType.enemyHurt, .2f);
+            SoundManager.PlaySound(SoundType.enemyHurt, .1f);
         }
         
         
