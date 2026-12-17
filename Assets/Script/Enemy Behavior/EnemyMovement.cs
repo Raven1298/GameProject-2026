@@ -1,3 +1,4 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -47,7 +48,16 @@ public class EnemyMovement : MonoBehaviour{
     }
 
     private void Update() => StateMachine.CurrentState.Update();
-    private void FixedUpdate() => StateMachine.CurrentState?.FixedUpdate();
+
+    public bool movementlock;
+    private void FixedUpdate(){
+        if (movementlock){
+            rb.linearVelocity = new Vector2(0f, config.isFlying ? 0f : rb.linearVelocityY);
+            return;
+        }
+
+        StateMachine.CurrentState?.FixedUpdate();
+    }
 
     public void Flip()
     {
@@ -59,5 +69,7 @@ public class EnemyMovement : MonoBehaviour{
     }
 
     public Transform[] waypoints;
+
+  
 
 }
