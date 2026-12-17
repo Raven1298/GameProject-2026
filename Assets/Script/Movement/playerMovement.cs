@@ -37,6 +37,8 @@ public class playerMovement : MonoBehaviour
     private Vector2 wallJumpPower = new Vector2(4f, 12f);
     public bool hasWallJump = false;
 
+    public SpriteRenderer sr;
+
     [SerializeField] private LayerMask wallLayer;
     [SerializeField] private Transform WallCheck;
     //[SerializeField] private Transform WallCheck2;
@@ -81,6 +83,10 @@ public class playerMovement : MonoBehaviour
             }
 
             xMovement = xMovement.normalized * Time.deltaTime * currentSpeed;
+
+            if (xMovement.x > 0) sr.flipX = false;
+            else if (xMovement.x < 0) sr.flipX = true;
+        
 
             transform.position += new Vector3 (xMovement.x, 0, 0);
             //SoundManager.PlaySound(SoundType.movement, .2f);
