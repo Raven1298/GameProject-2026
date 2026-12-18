@@ -57,7 +57,7 @@ public class SettingsScript : MonoBehaviour
         if(HUD != null){HUD.ToggleHUDImages();}
 
         if(gameManager.lastscene !="")
-            sceneController.LoadScene(gameManager.lastscene);
+            sceneController.LoadScene(gameManager.lastscene, Mathf.CeilToInt(gameManager.GetLastPlayerPos().x), Mathf.CeilToInt(gameManager.GetLastPlayerPos().y));
         else
             sceneController.LoadScene("StartMenu");
     }

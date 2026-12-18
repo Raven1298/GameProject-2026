@@ -5,6 +5,8 @@ using UnityEngine.SceneManagement;
 
 
 
+
+
 public class SceneController : MonoBehaviour
 {
 
@@ -15,6 +17,7 @@ public class SceneController : MonoBehaviour
 
     private GameManager gameManager;
     string currentScene;
+    private Vector2 Pos;
     
 
 
@@ -53,7 +56,14 @@ public class SceneController : MonoBehaviour
         if(currentScene != "Settings" && currentScene != "StartMenu")
         {
             if(gameManager != null)
+            {
             gameManager.LastScene(currentScene);
+                if(Player!=null)
+                {
+                    Pos = Player.GetComponent<Transform>().position;
+                    gameManager.LastPlayerPos(Pos);
+                }
+            }
         }
         StartCoroutine(LoadSceneCourotine(sceneName, x, y));
     }
@@ -64,6 +74,7 @@ public class SceneController : MonoBehaviour
         {
             if(gameManager != null)
             gameManager.LastScene(currentScene);
+
         }
         StartCoroutine(LoadSceneCourotine(sceneName, 2, -4));
     }

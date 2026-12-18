@@ -45,6 +45,7 @@ public class EnemyHealth : MonoBehaviour, IDamage
         int diceRoll = Random.Range(0, 2);
         if(diceRoll == 0)
         {
+            if(itemDrop!=null)
             Instantiate(itemDrop, transform.position, Quaternion.identity);
         }
 
