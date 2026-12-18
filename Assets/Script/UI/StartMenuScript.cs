@@ -11,7 +11,7 @@ public class StartMenuScript : MonoBehaviour
     public void Start()
     {
     gameManager = FindAnyObjectByType<GameManager>();
-    
+    //SoundManager.PlaySound(SoundType.startMusic, 1f);
     }
 
     public void Play()
@@ -21,12 +21,13 @@ public class StartMenuScript : MonoBehaviour
         //Debug.Log("Empty");
         sceneController.LoadScene("clairsBedroom");
         //sceneController.LoadScene("Playtest1");
-        
+        //SoundManager.StopSound(SoundType.startMusic);
         }
         else
         {
          //Debug.Log("Scene: " + gameManager.lastscene);
-         sceneController.LoadScene(gameManager.lastscene);   
+         sceneController.LoadScene(gameManager.lastscene);
+         //SoundManager.StopSound(SoundType.startMusic);   
         }
     }
 

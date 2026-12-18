@@ -109,7 +109,7 @@ public class SettingsScript : MonoBehaviour
         Debug.Log("Not an Integer");
         v = 5;
         }
-        gameManager.ChangeJumpHeight(v);
+        gameManager.ChangeJumpHeight(v, 2);
     }
 
     private void updateAllSettings()
