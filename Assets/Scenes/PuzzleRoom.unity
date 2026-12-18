@@ -796,6 +796,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7dcec02466708248ba0c26230450407, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
+  stationary: 0
   config: {fileID: 11400000, guid: 4c324e5268007014f9ed5ff42bf4b07c, type: 2}
   movementlock: 0
   waypoints:
@@ -3272,6 +3273,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7dcec02466708248ba0c26230450407, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
+  stationary: 1
   config: {fileID: 11400000, guid: 4c324e5268007014f9ed5ff42bf4b07c, type: 2}
   movementlock: 0
   waypoints:
@@ -6033,6 +6035,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7dcec02466708248ba0c26230450407, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
+  stationary: 0
   config: {fileID: 11400000, guid: 4c324e5268007014f9ed5ff42bf4b07c, type: 2}
   movementlock: 0
   waypoints: []
