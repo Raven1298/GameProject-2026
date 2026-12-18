@@ -49,7 +49,7 @@ public class SceneChanger : MonoBehaviour
   {
     while(true)
     {
-      if(other.gameObject.tag == "Player" && Keyboard.current.fKey.wasPressedThisFrame)
+      if(other.gameObject.tag == "Player" && Keyboard.current.eKey.wasPressedThisFrame)
       sceneController.LoadScene(SceneName, x, y);
       //yield return new WaitForSeconds(0.1f);
       yield return null;
