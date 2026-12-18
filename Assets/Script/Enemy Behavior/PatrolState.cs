@@ -8,6 +8,7 @@ public class PatrolState : State
 
     public override void FixedUpdate()
     {
+        Debug.Log($"Wall: {senses.IsAtWall()} | Cliff: {senses.IsAtCliff()}");
         if(senses.IsAtWall() || senses.IsAtCliff()){
             enemy.Flip();
             return;
