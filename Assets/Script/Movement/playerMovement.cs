@@ -37,9 +37,12 @@ public class playerMovement : MonoBehaviour
     private Vector2 wallJumpPower = new Vector2(4f, 12f);
     public bool hasWallJump = false;
 
+    public SpriteRenderer sr;
+
+    
     [SerializeField] private LayerMask wallLayer;
     [SerializeField] private Transform WallCheck;
-    //[SerializeField] private Transform WallCheck2;
+    [SerializeField] private Transform WallCheck2;
 
     // Update is called once per frame
     void Update(){
@@ -81,6 +84,14 @@ public class playerMovement : MonoBehaviour
             }
 
             xMovement = xMovement.normalized * Time.deltaTime * currentSpeed;
+
+            if (xMovement.x > 0) 
+            {
+                sr.flipX = false;
+            }
+            else if (xMovement.x < 0){
+                sr.flipX = true;        
+            }
 
             transform.position += new Vector3 (xMovement.x, 0, 0);
             //SoundManager.PlaySound(SoundType.movement, .2f);
@@ -168,7 +179,16 @@ public class playerMovement : MonoBehaviour
     
     private bool isWall()
     {
+        return (Physics2D.OverlapCircle(WallCheck.position, .2f, wallLayer)) || (Physics2D.OverlapCircle(WallCheck2.position, .2f, wallLayer));
+    }
+
+    private bool isWallRight()
+    {
         return Physics2D.OverlapCircle(WallCheck.position, .2f, wallLayer);
+    }
+    private bool isWallLeft()
+    {
+        return Physics2D.OverlapCircle(WallCheck2.position, .2f, wallLayer);
     }
 
     private void WallSlide()
@@ -203,15 +223,15 @@ public class playerMovement : MonoBehaviour
         if(Keyboard.current.spaceKey.wasPressedThisFrame && wallJumpCounter > 0f)
         {
             isWallJumping = true;
-            rb.linearVelocity = new Vector2(wallJumpingDirection * wallJumpPower.x, wallJumpPower.y);
+            if((Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed) && isWallRight())
+            {
+                rb.linearVelocity = new Vector2(wallJumpingDirection * wallJumpPower.x, wallJumpPower.y);
+            }
+            else if((Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed) && isWallLeft())
+            {
+                rb.linearVelocity = new Vector2(-wallJumpingDirection * wallJumpPower.x, wallJumpPower.y);
+            }
             wallJumpCounter = 0f;
-            
-            if(transform.localScale.x != wallJumpingDirection)
-                {
-                    Vector3 localScale = transform.localScale;
-                    localScale.x *= -1f;
-                    transform.localScale = localScale;
-                }
         }
 
         
