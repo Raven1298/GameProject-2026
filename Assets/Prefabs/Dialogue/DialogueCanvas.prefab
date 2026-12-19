@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1016, y: 474}
+  m_AnchoredPosition: {x: 884, y: 474}
   m_SizeDelta: {x: 513.0844, y: 694.9931}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &3940729289843362233
@@ -230,8 +230,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -1084, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -55.1602, y: -239.65239}
+  m_SizeDelta: {x: 253.8826, y: 57.3476}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &564207693717434438
 CanvasRenderer:
@@ -270,8 +270,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4282474544
+  m_fontColor: {r: 0.1882353, g: 0.3764706, b: 0.25490198, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -288,13 +288,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 37.7
+  m_fontSize: 45.8
   m_fontSizeBase: 38.1
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 5
+  m_fontStyle: 3
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -445,8 +445,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -135.2, y: -0.000015259}
-  m_SizeDelta: {x: 995.36, y: 276.74}
+  m_AnchoredPosition: {x: -167.73465, y: 29.736}
+  m_SizeDelta: {x: 829.8907, y: 265.66}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &2927125075616324058
 CanvasRenderer:
