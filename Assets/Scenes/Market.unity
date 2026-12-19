@@ -239,6 +239,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0ebfac38d30a824bae66095e893e824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  itemDrop: {fileID: 0}
   maxHealth: 3
   currentHealth: 3
 --- !u!114 &3465325
@@ -1338,6 +1339,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0ebfac38d30a824bae66095e893e824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  itemDrop: {fileID: 0}
   maxHealth: 3
   currentHealth: 3
 --- !u!114 &444264620
@@ -2963,6 +2965,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0ebfac38d30a824bae66095e893e824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  itemDrop: {fileID: 0}
   maxHealth: 3
   currentHealth: 3
 --- !u!114 &816446478
@@ -3257,11 +3260,11 @@ PrefabInstance:
       objectReference: {fileID: 849969048}
     - target: {fileID: 6037742812735990216, guid: 0dae294da1e4f454cb26d91a2095e2cd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.4052043
+      value: 1.2099409
       objectReference: {fileID: 0}
     - target: {fileID: 6037742812735990216, guid: 0dae294da1e4f454cb26d91a2095e2cd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.2687163
+      value: 4.2688675
       objectReference: {fileID: 0}
     - target: {fileID: 6233080743285142932, guid: 0dae294da1e4f454cb26d91a2095e2cd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4418,6 +4421,14 @@ PrefabInstance:
     - target: {fileID: 3983424228044205802, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
       propertyPath: m_Name
       value: Character
+      objectReference: {fileID: 0}
+    - target: {fileID: 9020637172914550091, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: speed
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9020637172914550091, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: runSpeed
+      value: 0.3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
