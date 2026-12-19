@@ -50,6 +50,7 @@ public class playerMovement : MonoBehaviour
 
     void Awake()
     {
+        anim = GetComponentInChildren<Animator>();  
         if (rb == null) rb = GetComponent<Rigidbody2D>();
         movementScale = Mathf.Abs(transform.localScale.x);
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;           // #30: smooth camera follow
@@ -123,11 +124,11 @@ public class playerMovement : MonoBehaviour
         //dashing
         if(hasDash){
             if(Keyboard.current.kKey.wasPressedThisFrame && canDash && (Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed)){
-                StartCoroutine(Dash(1f));
+                StartCoroutine(Dash(dashSpeed));
             }
 
             if(Keyboard.current.kKey.wasPressedThisFrame && canDash && (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed)){
-                StartCoroutine(Dash(-1f));
+                StartCoroutine(Dash(-dashSpeed));
             }
         }
 
