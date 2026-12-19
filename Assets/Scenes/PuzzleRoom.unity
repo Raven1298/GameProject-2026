@@ -4503,8 +4503,8 @@ MonoBehaviour:
   pick: 1
   SceneName: Market
   sceneController: {fileID: 1851201566}
-  x: 2
-  y: -4
+  x: 1
+  y: 0
 --- !u!4 &1210767662
 Transform:
   m_ObjectHideFlags: 0
@@ -6588,8 +6588,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.08545685, y: 0.053887367}
-  m_Size: {x: 6.562851, y: 7.303423}
+  m_Offset: {x: -2.5634117, y: 3.4111106}
+  m_Size: {x: 11.518761, y: 14.236519}
   m_Direction: 0
 --- !u!114 &1970271308
 MonoBehaviour:
