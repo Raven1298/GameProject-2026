@@ -43,15 +43,14 @@ public class playerMovement : MonoBehaviour
     [SerializeField] private Transform WallCheck;
     [SerializeField] private Transform WallCheck2;
 
-    void Awake(){
-      anim = GetComponentInChildren<Animator>();  
-    }
+    
     // #31, #32: dash and wall-jump speed used to be multiplied by transform.localScale.x
     // (3 on the Character prefab, 2.5 in PuzzleRoom). Read it once so the feel stays the same.
     private float movementScale = 1f;
 
     void Awake()
     {
+        anim = GetComponentInChildren<Animator>();  
         if (rb == null) rb = GetComponent<Rigidbody2D>();
         movementScale = Mathf.Abs(transform.localScale.x);
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;           // #30: smooth camera follow

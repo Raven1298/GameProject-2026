@@ -4503,8 +4503,8 @@ MonoBehaviour:
   pick: 1
   SceneName: Market
   sceneController: {fileID: 1851201566}
-  x: 2
-  y: -4
+  x: 1
+  y: 0
 --- !u!4 &1210767662
 Transform:
   m_ObjectHideFlags: 0
@@ -6454,15 +6454,11 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -75.98, y: 10.16, z: 0}
   m_LocalScale: {x: 0.2, y: 0.2, z: 1}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -77.58044, y: 10.427281, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 553925996}
   - {fileID: 2074139049}
   - {fileID: 341838425}
-  m_Father: {fileID: 0}
   m_Father: {fileID: 1084649350}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1970271302
@@ -6592,8 +6588,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.08545685, y: 0.053887367}
-  m_Size: {x: 6.562851, y: 7.303423}
+  m_Offset: {x: -2.5634117, y: 3.4111106}
+  m_Size: {x: 11.518761, y: 14.236519}
   m_Direction: 0
 --- !u!114 &1970271308
 MonoBehaviour:
@@ -7089,34 +7085,10 @@ SceneRoots:
   - {fileID: 425941547}
   - {fileID: 510806746}
   - {fileID: 1764357074}
-  - {fileID: 1022061750}
-  - {fileID: 1893503440}
-  - {fileID: 1209773577}
-  - {fileID: 2102997406}
-  - {fileID: 1605007212}
-  - {fileID: 1125146350}
-  - {fileID: 1970271301}
-  - {fileID: 967855138}
-  - {fileID: 1826902899}
-  - {fileID: 1304354364}
-  - {fileID: 506469106}
-  - {fileID: 164656931}
-  - {fileID: 1063573839}
-  - {fileID: 67500757}
-  - {fileID: 1751530780}
-  - {fileID: 1389958773}
-  - {fileID: 653310409}
   - {fileID: 4217225673981444282}
   - {fileID: 1084649350}
-  - {fileID: 205694504}
   - {fileID: 383788667}
   - {fileID: 334996621}
-  - {fileID: 1691333943}
-  - {fileID: 1386285465}
-  - {fileID: 954764739}
-  - {fileID: 857593844}
-  - {fileID: 2015818937}
-  - {fileID: 1674795348}
   - {fileID: 1800146154}
   - {fileID: 1683657353}
   - {fileID: 776477456}
