@@ -23,9 +23,11 @@ public class EnemyDamage : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if(collision.gameObject.tag == "Player" && attackTimeCounter >= timeBtwAttacks && !playerHealth.isBlocking)
+        // #13: damage the player we actually hit, not the Inspector reference (which can be a destroyed copy)
+        PlayerHealth hitPlayer = collision.gameObject.GetComponent<PlayerHealth>();
+        if(hitPlayer != null && attackTimeCounter >= timeBtwAttacks && !hitPlayer.isBlocking)
         {
-            playerHealth.TakeDamage(damage);
+            hitPlayer.TakeDamage(damage);
             attackTimeCounter = 0f;
         }
     }

@@ -1,8 +1,6 @@
-using System.Drawing;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 
 public class GameManager : MonoBehaviour
@@ -18,10 +16,6 @@ public class GameManager : MonoBehaviour
     private InventoryManager inventoryManager;
     [SerializeField] private GameObject Map;
     public float volume = 1;
-    string up;
-    string down;
-    string run;
-    int runSpeed;
     public string lastscene = "";
     public string currentScene;
     public Vector2 playerSize = new Vector2(100f, 100f);
@@ -43,6 +37,7 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         
+        if (Keyboard.current == null) return;   // #54
         if (Keyboard.current.qKey.wasPressedThisFrame)
     {
         if (!map)
@@ -72,7 +67,8 @@ public class GameManager : MonoBehaviour
          }
          else
         {
-            move.speed = 10;
+            FindPlayer();   // #29: move was null here, so this always crashed
+            if(move != null) move.speed = s;
             Debug.Log("Failed to Set Speed");
         }
     }
@@ -95,6 +91,46 @@ public class GameManager : MonoBehaviour
          } 
     }
 
+    // #25: jump power only (Settings), leaves gravity alone
+    public void ChangeJumpPower(int j)
+    {
+        if(Player == null) FindPlayer();
+        if(move != null) move.jumpForce = j;
+    }
+
+    // #24: PuzzleRoom changes size/jump/gravity; save the player's own values first so they can be restored
+    private bool puzzleRoomActive;
+    private Vector3 savedScale;
+    private float savedJump;
+    private float savedGravity;
+
+    public void ApplyPuzzleRoom(int jump, float gravity, float size)
+    {
+        if(Player == null) FindPlayer();
+        if(Player == null || move == null || rb == null) return;
+        if(!puzzleRoomActive)
+        {
+            savedScale = Player.transform.localScale;
+            savedJump = move.jumpForce;
+            savedGravity = rb.gravityScale;
+            puzzleRoomActive = true;
+        }
+        move.jumpForce = jump;
+        rb.gravityScale = gravity;
+        Player.transform.localScale = new Vector3(size, size, 1f);
+    }
+
+    public void RestoreFromPuzzleRoom()
+    {
+        if(!puzzleRoomActive) return;
+        if(Player == null) FindPlayer();
+        if(Player == null || move == null || rb == null) return;
+        Player.transform.localScale = savedScale;
+        move.jumpForce = savedJump;
+        rb.gravityScale = savedGravity;
+        puzzleRoomActive = false;
+    }
+
     public void ChangeSize(float scale)
     {
         if(Player != null)
@@ -112,6 +148,7 @@ public class GameManager : MonoBehaviour
         if(Player!=null)
         {   
             move = Player.GetComponent<playerMovement>();
+            rb = Player.GetComponent<Rigidbody2D>();   // #28
             playerFound = true;
         }
     }
@@ -186,7 +223,7 @@ public class GameManager : MonoBehaviour
     public void ClearInventory()
     {
         if(inventoryManager==null){inventoryManager = FindAnyObjectByType<InventoryManager>();}
-        inventoryManager.RemoveInventory();
+        if(inventoryManager != null) inventoryManager.RemoveInventory();   // #52
     }
 
     public void AddMap()

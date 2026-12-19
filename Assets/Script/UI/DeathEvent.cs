@@ -21,10 +21,13 @@ public class DeathEvent : MonoBehaviour
         sceneController = FindAnyObjectByType<SceneController>();
         player = GameObject.FindWithTag("Player");
         gameManager = FindAnyObjectByType<GameManager>();
-        Rb = player.GetComponent<Rigidbody2D>();
-        Bc = player.GetComponent<CapsuleCollider2D>();
-        Bc.enabled = false;
-        Rb.simulated = false;
+        if (player != null)   // #5: player can be missing
+        {
+            Rb = player.GetComponent<Rigidbody2D>();
+            Bc = player.GetComponent<CapsuleCollider2D>();
+            if (Bc != null) Bc.enabled = false;
+            if (Rb != null) Rb.simulated = false;
+        }
         uiAnimation.OpenWindow();
     }
 
@@ -34,10 +37,21 @@ public class DeathEvent : MonoBehaviour
         
     }
 
+    // #5, #6: re-enable the player and refill health when leaving the death screen
+    private void ResetPlayer()
+    {
+        if (Bc != null) Bc.enabled = true;
+        if (Rb != null) Rb.simulated = true;
+        if (player != null)
+        {
+            PlayerHealth health = player.GetComponent<PlayerHealth>();
+            if (health != null) health.health = health.maxHealth;
+        }
+    }
+
     public void Respawn()
     {
-        Bc.enabled = true;
-        Rb.simulated = true;
+        ResetPlayer();   // #5, #6
         sceneController.LoadScene(SceneManager.GetActiveScene().name);
         if(gameManager!=null)
             gameManager.ClearInventory();
@@ -45,8 +59,7 @@ public class DeathEvent : MonoBehaviour
 
     public void Exit()
     {
-        Bc.enabled = true;
-        Rb.simulated = true;
+        ResetPlayer();   // #5, #6
         sceneController.LoadScene("StartMenu");
         if(gameManager!=null)
             gameManager.ClearInventory();

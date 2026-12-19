@@ -16,6 +16,7 @@ public class enemyProjectile : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player");
         rb = GetComponent<Rigidbody2D>();
+        if (player == null) { Destroy(gameObject); return; }   // #41
         direction = player.transform.position - transform.position;
         rb.linearVelocity =  new Vector2(direction.x, 0) * speed;
         RotateProjectile();
@@ -35,8 +36,13 @@ public class enemyProjectile : MonoBehaviour
         if((playerLayer.value & (1 << collision.gameObject.layer)) > 0)
         {
            
-            collision.gameObject.GetComponent<PlayerHealth>().TakeDamage((int)damageAmount);
+            PlayerHealth health = collision.gameObject.GetComponent<PlayerHealth>();
+            if (health != null) health.TakeDamage((int)damageAmount);
             Destroy(gameObject);
+        }
+        else if (collision.gameObject.GetComponent<EnemyMovement>() == null)
+        {
+            Destroy(gameObject);   // #43: hit a wall or the floor (but not the enemy that fired it)
         }
     }
 }

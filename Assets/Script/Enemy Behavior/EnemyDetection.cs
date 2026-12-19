@@ -13,13 +13,14 @@ public class EnemyDetection : MonoBehaviour{
     // Update is called once per frame
 
     private void OnTriggerEnter2D(Collider2D other){
-        if (other.transform == player){
+        if (other.CompareTag("Player")){   // #14: the Inspector reference can be a destroyed copy
+            player = other.transform;
             enemy.StateMachine.ChangeState(new ChaseState(enemy, player));
         }
     }
 
     private void OnTriggerExit2D(Collider2D other){
-        if (other.transform == player)
+        if (other.CompareTag("Player"))   // #14
         {
             enemy.StateMachine.ChangeState(enemy.CreatePatrolState());
         }

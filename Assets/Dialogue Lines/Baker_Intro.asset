@@ -13,6 +13,27 @@ MonoBehaviour:
   m_Name: Baker_Intro
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
-  - speaker: Baker
-    text: HI! I'm the baker and I kinda hate...passionately hate my whole family!
+  - speaker: Giorgio
+    text: If it isn't my delightful, perfect...
     portrait: {fileID: 5065948717640833204, guid: d6b987ddfdfe8064995391998a908959, type: 3}
+  - speaker: Giorgio
+    text: ...pleasantly insatiable...labor mule
+    portrait: {fileID: -6173295973309147108, guid: b92900ba20803754a93a8a95f5ee8288, type: 3}
+  - speaker: Giorgio
+    text: ....I mean DAUGHTER!
+    portrait: {fileID: -4301329749613159308, guid: 7b857fd3a011c694c8a4ce90d6437c62, type: 3}
+  - speaker: Claire
+    text: Why are you acting like I don't know where you sleep and where the knives are?
+    portrait: {fileID: 8007364846941989799, guid: 28de72f9e478d4a448c38a484f623042, type: 3}
+  - speaker: Giorgio
+    text: .........
+    portrait: {fileID: -3355984535055043570, guid: f83f9eee71ccc2341ba28078b00dfda5, type: 3}
+  - speaker: Claire
+    text: If you make me do ONE more thing I already told you I HATE DOING, I will make life HELL FOR YOU!
+    portrait: {fileID: -2413172470829116696, guid: c25492b5c3a957644b8caa755545d89c, type: 3}
+  - speaker: Claire
+    text: Everything clear?
+    portrait: {fileID: -7088764518726189920, guid: c52a4b7ce56a53c46970c6b02398f89f, type: 3}
+  - speaker: Giorgio
+    text: YES MA'AM! I'LL WATCH MY TONGUE MA'AM! (I'm about to get my ass beat if I don't shut up)
+    portrait: {fileID: 2479525119302354308, guid: e3a7554ab39b58647819b30822d139bd, type: 3}

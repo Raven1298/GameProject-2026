@@ -34,7 +34,7 @@ private InventoryManager inventoryManager;
 
 private void Start()
     {
-        inventoryManager = GameObject.Find("InventoryCanvas").GetComponent<InventoryManager>();
+        inventoryManager = FindAnyObjectByType<InventoryManager>();   // #51: no longer depends on the canvas name
     }
 
 public int AddItem(string itemName, int quantity, Sprite itemSprite, string itemDescription)
@@ -56,7 +56,6 @@ public int AddItem(string itemName, int quantity, Sprite itemSprite, string item
 
         //Update Quantity
         this.quantity += quantity;
-        Debug.Log("Item Slot" + quantity);
         if (this.quantity >= MaxNumberOfItems)
         {
             quantityText.text = MaxNumberOfItems.ToString();
@@ -101,6 +100,7 @@ public int AddItem(string itemName, int quantity, Sprite itemSprite, string item
             if(usable == true)
             {
                 this.quantity-=1;
+                isFull = false;   // #50
                 this.quantityText.text = this.quantity.ToString();
                 if(this.quantity <=0)
                 {
