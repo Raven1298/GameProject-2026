@@ -22,7 +22,7 @@ public class InventoryManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Time.timeScale != 0f)
+        if(Keyboard.current != null && Time.timeScale != 0f)   // #54
         {
             if(Keyboard.current.tabKey.wasPressedThisFrame && !menuActivated)
             {
@@ -65,21 +65,18 @@ public class InventoryManager : MonoBehaviour
 
     public int AddItem(string itemName, int quantity, Sprite itemSprite, string itemDescription)
     {
-        for(int i = 0; i < itemSlot.Length; i++)
+        // #49: first top up stacks of the same item, then start new stacks in empty slots
+        for(int i = 0; i < itemSlot.Length && quantity > 0; i++)
         {
-            if(itemSlot[i].isFull == false && itemSlot[i].itemName == itemName || itemSlot[i].quantity == 0)
-            {
-                Debug.Log("Iventory Manager" + quantity);
-                int leftOverItems = itemSlot[i].AddItem(itemName, quantity, itemSprite, itemDescription);
-                if(leftOverItems > 0)
-                     leftOverItems = AddItem(itemName, leftOverItems, itemSprite, itemDescription);
-
-
-                    return leftOverItems;
-            }
-
+            if(itemSlot[i].isFull == false && itemSlot[i].quantity > 0 && itemSlot[i].itemName == itemName)
+                quantity = itemSlot[i].AddItem(itemName, quantity, itemSprite, itemDescription);
         }
-        return quantity;
+        for(int i = 0; i < itemSlot.Length && quantity > 0; i++)
+        {
+            if(itemSlot[i].quantity == 0)
+                quantity = itemSlot[i].AddItem(itemName, quantity, itemSprite, itemDescription);
+        }
+        return quantity;   // #55: Debug.Log removed
     }
 
 

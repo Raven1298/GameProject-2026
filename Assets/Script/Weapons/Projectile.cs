@@ -28,8 +28,13 @@ public class Projectile : MonoBehaviour
     {
         if((enemyLayer.value & (1 << collision.gameObject.layer)) > 0)
         {
-            collision.gameObject.GetComponent<EnemyHealth>().Damage(damageAmount);
+            IDamage target = collision.gameObject.GetComponent<IDamage>();   // #44
+            if (target != null) target.Damage(damageAmount);
             Destroy(gameObject);
+        }
+        else if (!collision.gameObject.CompareTag("Player"))
+        {
+            Destroy(gameObject);   // #43: hit a wall or the floor
         }
     }
 }

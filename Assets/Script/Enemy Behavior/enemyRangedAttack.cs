@@ -36,6 +36,7 @@ public class enemyRangedAttack : MonoBehaviour
         if (isShooting) return;
 
         cooldownTimer -= Time.deltaTime;
+        if (player == null) return;   // #40
         float distanceToPlayer = Vector2.Distance(transform.position, player.position);
 
         if(distanceToPlayer <= attackRange && cooldownTimer <= 0f)
