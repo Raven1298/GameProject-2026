@@ -13,6 +13,7 @@ public class playerMovement : MonoBehaviour
     public Transform GroundCheck;
     public float groundCheckRadius;
     public LayerMask groundLayer;
+    private Animator anim;
 
     private bool canDash = true;
     private bool isDashing;
@@ -42,6 +43,9 @@ public class playerMovement : MonoBehaviour
     [SerializeField] private Transform WallCheck;
     [SerializeField] private Transform WallCheck2;
 
+    void Awake(){
+      anim = GetComponentInChildren<Animator>();  
+    }
     // #31, #32: dash and wall-jump speed used to be multiplied by transform.localScale.x
     // (3 on the Character prefab, 2.5 in PuzzleRoom). Read it once so the feel stays the same.
     private float movementScale = 1f;
@@ -104,6 +108,9 @@ public class playerMovement : MonoBehaviour
                 sr.flipX = true;        
             }
 
+            if (anim) anim.SetBool("isWalking", xMovement.x != 0);
+
+            transform.position += new Vector3 (xMovement.x, 0, 0);
             // #30: move through the Rigidbody instead of the transform (no jitter or clipping at walls);
             // skipped during a wall jump so the push isn't cancelled
             if (!isWallJumping)
