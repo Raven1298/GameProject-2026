@@ -3,6 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour{
+    public bool stationary;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     //Variables
     public int FacingDirections
@@ -37,6 +38,10 @@ public class EnemyMovement : MonoBehaviour{
     }
 
     public State CreatePatrolState (){
+
+        if (stationary){
+            return new IdleState(this);
+        }
         if (waypoints != null && waypoints.Length > 0){
             return new WaypointPatrolState(this, waypoints);
         }
