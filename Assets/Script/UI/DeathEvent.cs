@@ -11,7 +11,7 @@ public class DeathEvent : MonoBehaviour
     private GameManager gameManager;
     private GameObject player;
     private Rigidbody2D Rb;
-    private BoxCollider2D Bc;
+    private CapsuleCollider2D Bc;
     [SerializeField] private UIAnimation uiAnimation;
 
 
@@ -22,7 +22,7 @@ public class DeathEvent : MonoBehaviour
         player = GameObject.FindWithTag("Player");
         gameManager = FindAnyObjectByType<GameManager>();
         Rb = player.GetComponent<Rigidbody2D>();
-        Bc = player.GetComponent<BoxCollider2D>();
+        Bc = player.GetComponent<CapsuleCollider2D>();
         Bc.enabled = false;
         Rb.simulated = false;
         uiAnimation.OpenWindow();
