@@ -16,7 +16,7 @@ public class PlayerHealth : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Keyboard.current.fKey.isPressed)
+        if(Keyboard.current != null && Keyboard.current.fKey.isPressed)   // #54
         {
             isBlocking = true;
         }
@@ -28,6 +28,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if (health <= 0) return;   // #4: already dead, ignore hits behind the death screen
         if (isBlocking)
         {
             health -= damage / 2; // Reduce damage by half when blocking
@@ -36,11 +37,9 @@ public class PlayerHealth : MonoBehaviour
         {
             health -= damage;
         }
+        if (health < 0) health = 0;
         SoundManager.PlaySound(SoundType.playerHurt, .1f);
-        if(health <= 0)
-        {
-            Destroy(gameObject);
-        }
+        // #4: the player is no longer destroyed at 0 HP (HUD, camera and death screen need her)
     }
 
     public void Heal(int amount)

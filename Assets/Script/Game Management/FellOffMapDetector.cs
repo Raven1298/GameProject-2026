@@ -17,10 +17,18 @@ public class FellOffMapDetector : MonoBehaviour
         
     }
 
-    void OnTriggerEnter2D()
+    [SerializeField] private Vector2 respawn = new Vector2(2, -4);   // #21: set per scene in the Inspector
+
+    void OnTriggerEnter2D(Collider2D other)   // #20: check what fell in
     {
-        Vector2 respawn = new Vector2(2, -4);
-        Player.transform.position = respawn;
+        if (!other.CompareTag("Player")) return;
+
+        // #21: TeleportPlayer zeroes velocity and warps the camera
+        SceneController sceneController = FindAnyObjectByType<SceneController>();
+        if (sceneController != null)
+            sceneController.TeleportPlayer((int)respawn.x, (int)respawn.y);
+        else
+            other.transform.position = respawn;
     }
 
 

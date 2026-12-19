@@ -44,6 +44,7 @@ void Start()
 {
 on = true;
 GameObject Player = GameObject.FindWithTag("Player");
+if (Player == null) return;   // #7
 playerHealthScript = Player.GetComponent<PlayerHealth>();
 health = playerHealthScript.health;   
 lastHealth = health;
@@ -53,7 +54,8 @@ lastHealth = health;
 void Update()
 {
 
-    health = playerHealthScript.health;   
+    if (playerHealthScript == null) return;   // #7
+    health = playerHealthScript.health;
 
     if (health == lastHealth) return;
 
@@ -66,95 +68,20 @@ void Update()
     Sprite prevH3 = H3.sprite;
 
 
-    if(health>=12)
-    {
-    H1.sprite = Full;
-    H2.sprite = Full;
-    H3.sprite = Full;
-    Claire.sprite = HealthyClaire;
-    }
-    else if(health==11)
-    {
-    H1.sprite = Full;
-    H2.sprite = Full;
-    H3.sprite = P1;
-    Claire.sprite = HealthyClaire;
-    }
-    else if(health==10)
-    {
-    H1.sprite = Full;
-    H2.sprite = Full;
-    H3.sprite = P2;
-    Claire.sprite = HealthyClaire;         
-    }
-    else if(health==9)
-    {
-    H1.sprite = Full;
-    H2.sprite = Full;
-    H3.sprite = P3;  
-    Claire.sprite = HealthyClaire;        
-    }
-    else if(health==8)
-    {
-    H1.sprite = Full;
-    H2.sprite = Full;
-    H3.sprite = Empt;   
-    Claire.sprite = PartialDamageClaire;         
-    }
-    else if(health==7)
-    {
-    H1.sprite = Full;
-    H2.sprite = P1;
-    H3.sprite = Empt;
-    Claire.sprite = PartialDamageClaire;         
-    }
-    else if(health==6)
-    {
-    H1.sprite = Full;
-    H2.sprite = P2;
-    H3.sprite = Empt;   
-    Claire.sprite = PartialDamageClaire;         
-    }
-    else if(health==5)
-    {
-    H1.sprite = Full;
-    H2.sprite = P3;
-    H3.sprite = Empt;  
-    Claire.sprite = PartialDamageClaire;         
-    }else if(health==4)
-    {
-    H1.sprite = Full;
-    H2.sprite = Empt;
-    H3.sprite = Empt;    
-    Claire.sprite = FullDamageClaire;         
-    }else if(health==3)
-    {
-    H1.sprite = P1;
-    H2.sprite = Empt;
-    H3.sprite = Empt;    
-    Claire.sprite = FullDamageClaire;         
-    }else if(health==2)
-    {
-    H1.sprite = P2;
-    H2.sprite = Empt;
-    H3.sprite = Empt;    
-    Claire.sprite = FullDamageClaire;         
-    }
-    else if(health==1)
-    {
-    H1.sprite = P3;
-    H2.sprite = Empt;
-    H3.sprite = Empt;
-    Claire.sprite = FullDamageClaire;         
-    }
-    else if(health<=0)
+    // #8: replaces the 13-branch if/else (same sprites for every value 0-12)
+    H1.sprite = Heart(Mathf.Clamp(health, 0, 4));
+    H2.sprite = Heart(Mathf.Clamp(health - 4, 0, 4));
+    H3.sprite = Heart(Mathf.Clamp(health - 8, 0, 4));
+    Claire.sprite = health >= 9 ? HealthyClaire : health >= 5 ? PartialDamageClaire : FullDamageClaire;
+
+    if(health<=0)
     {
     H1.sprite = Empt;
     H2.sprite = Empt;
     H3.sprite = Empt;
     Claire.sprite = FullDamageClaire;         
     Instantiate(canvasPrefab); 
-    playerHealthScript.health = 12;  
+    // #6: health is now reset by DeathEvent (Respawn / Exit), not here
     }
 
 
@@ -169,6 +96,16 @@ void Update()
 }
 
 
+
+    // #8: sprite for one heart from the HP left in it (0-4)
+    private Sprite Heart(int hp)
+    {
+        if (hp == 4) return Full;
+        if (hp == 3) return P1;
+        if (hp == 2) return P2;
+        if (hp == 1) return P3;
+        return Empt;
+    }
 
  private void TriggerFlash(Image heart, ref Coroutine flashRoutine)
     {

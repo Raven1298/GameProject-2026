@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 public class SceneChanger : MonoBehaviour
 {
@@ -17,6 +16,7 @@ public class SceneChanger : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
    void OnTriggerEnter2D(Collider2D other)
     {
+        if (!other.CompareTag("Player")) return;   // #17
         if(pick)
         {
           if (repeatCoroutine == null)    
@@ -38,7 +38,10 @@ public class SceneChanger : MonoBehaviour
     while(true)
     {
       if(other.gameObject.tag == "Player")
+      {
         sceneController.LoadScene(SceneName, x, y);
+        yield break;   // #15: load once, not every 0.1 s
+      }
       yield return new WaitForSeconds(0.1f);
       //yield return null;
     }  
@@ -49,8 +52,11 @@ public class SceneChanger : MonoBehaviour
   {
     while(true)
     {
-      if(other.gameObject.tag == "Player" && Keyboard.current.eKey.wasPressedThisFrame)
-      sceneController.LoadScene(SceneName, x, y);
+      if(other.gameObject.tag == "Player" && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && !DialogueManager.IsActive)   // #19
+      {
+        sceneController.LoadScene(SceneName, x, y);
+        yield break;
+      }
       //yield return new WaitForSeconds(0.1f);
       yield return null;
     }
@@ -59,6 +65,7 @@ public class SceneChanger : MonoBehaviour
 
   private void OnTriggerExit2D(Collider2D other)
     {
+        if (!other.CompareTag("Player")) return;   // #18
         if (repeatCoroutine != null)
         {
             StopCoroutine(repeatCoroutine);

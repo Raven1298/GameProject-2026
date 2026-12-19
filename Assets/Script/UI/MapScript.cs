@@ -13,8 +13,9 @@ public class MapScript : MonoBehaviour
     void Start()
     {
         gameManager = FindAnyObjectByType<GameManager>();
-        currentScene = gameManager.GetCurrentScene();
         uiAnimation.OpenWindow();
+        if (gameManager == null) return;   // #53
+        currentScene = gameManager.GetCurrentScene();
         
         //PlayerIcon = GameObject.Find("");
         SetPlayerIcon(currentScene, PlayerIcon);
@@ -25,35 +26,19 @@ public class MapScript : MonoBehaviour
     {
         if(currentScene == "bakery")
         {
-            PlayerIcon.transform.localPosition = new Vector3(0f, 0f, 0f);
+            PlayerIcon.transform.localPosition = new Vector3(0f, 0f, 0f);   // #53 TODO: real position for bakery
         }
         else if(currentScene == "basement")
         {
-             PlayerIcon.transform.localPosition = new Vector3(0f, 0f, 0f);
+             PlayerIcon.transform.localPosition = new Vector3(0f, 0f, 0f);   // #53 TODO: real position for basement
         }
         else if(currentScene == "clairsBedroom")
         {
-             PlayerIcon.transform.localPosition = new Vector3(0f, 0f, 0f);
+             PlayerIcon.transform.localPosition = new Vector3(0f, 0f, 0f);   // #53 TODO: real position for clairsBedroom
         }
         else if(currentScene == "PuzzleRoom")
         {
             PlayerIcon.transform.localPosition = new Vector3(261f, 139f, 0f);
-        }
-        else if(currentScene == "")
-        {
-            
-        }
-        else if(currentScene == "")
-        {
-            
-        }
-
-        else if(currentScene == "")
-        {
-            
-        }else if(currentScene == "")
-        {
-            
         }
 
 

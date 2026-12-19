@@ -1,8 +1,6 @@
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
 
 public class playerMovement : MonoBehaviour
 {
@@ -48,8 +46,24 @@ public class playerMovement : MonoBehaviour
     void Awake(){
       anim = GetComponentInChildren<Animator>();  
     }
+    // #31, #32: dash and wall-jump speed used to be multiplied by transform.localScale.x
+    // (3 on the Character prefab, 2.5 in PuzzleRoom). Read it once so the feel stays the same.
+    private float movementScale = 1f;
+
+    void Awake()
+    {
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
+        movementScale = Mathf.Abs(transform.localScale.x);
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;           // #30: smooth camera follow
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;   // #30: no tunnelling at dash speed
+    }
+
     // Update is called once per frame
     void Update(){
+
+        if (Keyboard.current == null){   // #54: moved up from below, before the first key read
+            return;
+        }
 
         if (Keyboard.current.fKey.isPressed)
         {
@@ -65,9 +79,6 @@ public class playerMovement : MonoBehaviour
         }
 
 
-        if (Keyboard.current == null){
-            return;
-        }
         
         
         //Movement
@@ -87,7 +98,7 @@ public class playerMovement : MonoBehaviour
                 xMovement.x -=1;
             }
 
-            xMovement = xMovement.normalized * Time.deltaTime * currentSpeed;
+            xMovement = xMovement.normalized * currentSpeed;   // #30: a speed now, not a per-frame distance
 
             if (xMovement.x > 0) 
             {
@@ -100,17 +111,25 @@ public class playerMovement : MonoBehaviour
             if (anim) anim.SetBool("isWalking", xMovement.x != 0);
 
             transform.position += new Vector3 (xMovement.x, 0, 0);
+            // #30: move through the Rigidbody instead of the transform (no jitter or clipping at walls);
+            // skipped during a wall jump so the push isn't cancelled
+            if (!isWallJumping)
+                rb.linearVelocity = new Vector2(xMovement.x, rb.linearVelocity.y);
             //SoundManager.PlaySound(SoundType.movement, .2f);
+        }
+        else if (!isWallJumping)
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);   // #30: stand still while blocking
         }
         
         //dashing
         if(hasDash){
             if(Keyboard.current.kKey.wasPressedThisFrame && canDash && (Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed)){
-                StartCoroutine(Dash());
+                StartCoroutine(Dash(1f));
             }
 
             if(Keyboard.current.kKey.wasPressedThisFrame && canDash && (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed)){
-                StartCoroutine(LDash());
+                StartCoroutine(Dash(-1f));
             }
         }
 
@@ -120,11 +139,6 @@ public class playerMovement : MonoBehaviour
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
                 jumpTime = Time.time + jumpCD;
             }
-        }
-
-        bool isGrounded()
-        {
-            return Physics2D.OverlapCircle(GroundCheck.position, groundCheckRadius, groundLayer);
         }
 
         if (hasWallJump)
@@ -141,27 +155,14 @@ public class playerMovement : MonoBehaviour
             return Physics2D.OverlapCircle(GroundCheck.position, groundCheckRadius, groundLayer);
         }
     
-    private IEnumerator Dash()
+    // #36: one dash for both directions (dir = 1 right, -1 left), replaces Dash() + LDash()
+    private IEnumerator Dash(float dir)
     {
         canDash = false;
         isDashing = true;
         float originalGravity = rb.gravityScale;
         rb.gravityScale = 0f;
-        rb.linearVelocity = new Vector2(transform.localScale.x * dashSpeed, 0f);
-        yield return new WaitForSeconds(dashTime);
-        rb.gravityScale = originalGravity;
-        isDashing = false;
-        yield return new WaitForSeconds(dashCooldown);
-        canDash = true;
-    }
-
-    private IEnumerator LDash()
-    {
-        canDash = false;
-        isDashing = true;
-        float originalGravity = rb.gravityScale;
-        rb.gravityScale = 0f;
-        rb.linearVelocity = new Vector2(-transform.localScale.x * dashSpeed, 0f);
+        rb.linearVelocity = new Vector2(dir * movementScale * dashSpeed, 0f);   // #31: same speed as before, but PuzzleRoom's size no longer changes it
         yield return new WaitForSeconds(dashTime);
         rb.gravityScale = originalGravity;
         isDashing = false;
@@ -216,7 +217,7 @@ public class playerMovement : MonoBehaviour
         if (isWallSliding)
         {
             isWallJumping  = false;
-            wallJumpingDirection = -transform.localScale.x;
+            wallJumpingDirection = -movementScale;   // #32: was -transform.localScale.x (changed with PuzzleRoom's size)
             wallJumpCounter = wallJumpTime;
 
             CancelInvoke(nameof(stopWallJump));
@@ -228,20 +229,26 @@ public class playerMovement : MonoBehaviour
 
         if(Keyboard.current.spaceKey.wasPressedThisFrame && wallJumpCounter > 0f)
         {
-            isWallJumping = true;
             if((Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed) && isWallRight())
             {
                 rb.linearVelocity = new Vector2(wallJumpingDirection * wallJumpPower.x, wallJumpPower.y);
+                StartWallJump();
             }
             else if((Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed) && isWallLeft())
             {
                 rb.linearVelocity = new Vector2(-wallJumpingDirection * wallJumpPower.x, wallJumpPower.y);
+                StartWallJump();
             }
             wallJumpCounter = 0f;
         }
+    }
 
-        
-
+    // #33, #34: flag the wall jump and schedule its end only when one actually happens
+    // (the old code set isWallJumping on any space press and called Invoke every frame)
+    void StartWallJump()
+    {
+        isWallJumping = true;
+        CancelInvoke(nameof(stopWallJump));
         Invoke(nameof(stopWallJump), wallJumpDuration);
     }
 
