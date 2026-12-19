@@ -50,6 +50,7 @@ public class playerMovement : MonoBehaviour
 
     void Awake()
     {
+        anim = GetComponentInChildren<Animator>();  
         if (rb == null) rb = GetComponent<Rigidbody2D>();
         movementScale = Mathf.Abs(transform.localScale.x);
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;           // #30: smooth camera follow
