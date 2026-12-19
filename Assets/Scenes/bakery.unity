@@ -1040,8 +1040,16 @@ PrefabInstance:
       value: 0.00650311
       objectReference: {fileID: 0}
     - target: {fileID: 9020637172914550091, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: speed
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9020637172914550091, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
       propertyPath: jumpCD
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9020637172914550091, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
+      propertyPath: runSpeed
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 9020637172914550091, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
       propertyPath: jumpForce
@@ -1767,11 +1775,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6037742812735990216, guid: 0dae294da1e4f454cb26d91a2095e2cd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.961465
+      value: 6.824911
       objectReference: {fileID: 0}
     - target: {fileID: 6037742812735990216, guid: 0dae294da1e4f454cb26d91a2095e2cd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.49200004
+      value: 0.49258006
       objectReference: {fileID: 0}
     - target: {fileID: 6233080743285142932, guid: 0dae294da1e4f454cb26d91a2095e2cd, type: 3}
       propertyPath: m_LocalPosition.x
