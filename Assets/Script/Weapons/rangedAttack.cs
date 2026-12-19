@@ -14,6 +14,7 @@ public class rangedAttack : MonoBehaviour
     void Update()
     {
         shootTimer -= Time.deltaTime;
+        if (Keyboard.current == null) return;   // #54
         
         HandleAiming();
         
@@ -26,19 +27,11 @@ public class rangedAttack : MonoBehaviour
     public void Shoot()
     {
         
-        if(Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
-        {
-            GameObject projectile = Instantiate(projectilePrefab, launchPoint2.position, Quaternion.identity);
-            projectile.GetComponent<Projectile>().direction = aimDirection;
-            shootTimer = shootCooldown;
-            return;
-        }
-        else if(Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
-        {
-            GameObject projectile = Instantiate(projectilePrefab, launchPoint.position, Quaternion.identity);
-            projectile.GetComponent<Projectile>().direction = aimDirection;  
-            shootTimer = shootCooldown;
-        }        
+        // #48: fire in the last aimed direction, even when standing still
+        Transform point = aimDirection == Vector2.left ? launchPoint2 : launchPoint;
+        GameObject projectile = Instantiate(projectilePrefab, point.position, Quaternion.identity);
+        projectile.GetComponent<Projectile>().direction = aimDirection;
+        shootTimer = shootCooldown;
         
     }
 

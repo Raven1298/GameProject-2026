@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -76,7 +74,7 @@ public class meleeAttack : MonoBehaviour
         }
     }
 
-    private void OnDrawGizzmosSelected()
+    private void OnDrawGizmosSelected()   // #46: was misspelled, so Unity never called it
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(attackPoint.position, attackRange);

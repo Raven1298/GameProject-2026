@@ -5,14 +5,11 @@ public class ChaseState : State{
 
     public ChaseState(EnemyMovement enemy, Transform target) : base(enemy){
         this.target = target;
-    }    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
     }
 
     // Update is called once per frame
     public override void FixedUpdate(){
+        if (target == null) return;   // #38
         float dx = target.position.x - rb.position.x;
         int dir = dx > 0 ? 1: - 1;
 

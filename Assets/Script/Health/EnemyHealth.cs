@@ -1,6 +1,4 @@
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class EnemyHealth : MonoBehaviour, IDamage
 {
@@ -24,10 +22,11 @@ public class EnemyHealth : MonoBehaviour, IDamage
     }
 
     public void Damage(float damageAmount){
+        if (currentHealth <= 0) return;   // #12: already dead, ignore extra hits
         HasTakenDamage = true;
         
         currentHealth -= damageAmount;
-        if(gameObject.name != "BreakableWall")
+        if(!gameObject.name.StartsWith("BreakableWall"))   // #11: spawned walls are named "...(Clone)"
         {
             SoundManager.PlaySound(SoundType.enemyHurt, .1f);
         }

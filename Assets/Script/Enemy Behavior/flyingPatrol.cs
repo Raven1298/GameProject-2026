@@ -1,4 +1,3 @@
-using System.Numerics;
 using UnityEngine;
 
 public class flyingPatrol : State{
@@ -6,7 +5,7 @@ public class flyingPatrol : State{
     public float timer;
 
     public flyingPatrol(EnemyMovement enemy) : base(enemy){}
-    void Start(){
+    public override void Enter(){   // #37: Unity never calls Start() on a State; StateMachine calls Enter()
         rb.gravityScale = 0;
         
     }
@@ -20,7 +19,7 @@ public class flyingPatrol : State{
         timer += Time.fixedDeltaTime;
 
         float bobY = Mathf.Cos(timer * config.bobFrequency) * config.bobAmplitude * config.bobFrequency;
-        rb.linearVelocity = new UnityEngine.Vector2(config.flySpeed * enemy.FacingDirections, bobY);
+        rb.linearVelocity = new Vector2(config.flySpeed * enemy.FacingDirections, bobY);
         
     }
 }

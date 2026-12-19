@@ -35,6 +35,7 @@ public class SettingsScript : MonoBehaviour
             inventoryManager.Inventory.SetActive(false);
             }
         }
+        if(gameManager == null) return;   // #27
         slider.value = gameManager.volume;
         walkInputField.text = ((int)gameManager.GetMove()).ToString();
         dashInputField.text = ((int)gameManager.GetDash()).ToString();
@@ -86,7 +87,7 @@ public class SettingsScript : MonoBehaviour
         catch
         {
         Debug.Log("Not an Integer");
-        v = 5;
+        return;   // #26: keep the current value
         }
         gameManager.changeDashSpeed(v);
     }
@@ -107,9 +108,9 @@ public class SettingsScript : MonoBehaviour
         catch
         {
         Debug.Log("Not an Integer");
-        v = 5;
+        return;   // #26: keep the current value
         }
-        gameManager.ChangeJumpHeight(v, 2);
+        gameManager.ChangeJumpPower(v);   // #25: no longer forces gravity to 2
     }
 
     private void updateAllSettings()

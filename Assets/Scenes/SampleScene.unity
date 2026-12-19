@@ -221,7 +221,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7dcec02466708248ba0c26230450407, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  stationary: 0
   config: {fileID: 11400000, guid: 4c324e5268007014f9ed5ff42bf4b07c, type: 2}
+  movementlock: 0
+  waypoints: []
 --- !u!70 &159375432
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -391,6 +394,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0ebfac38d30a824bae66095e893e824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  itemDrop: {fileID: 0}
   maxHealth: 3
   currentHealth: 0
 --- !u!1 &318445915
@@ -436,6 +440,12 @@ MonoBehaviour:
   - name: enemyHurt
     _sounds:
     - {fileID: 8300000, guid: b59200042fa88bb4c93f33c318847b0d, type: 3}
+  - name: startMusic
+    _sounds: []
+  - name: battleMusic
+    _sounds: []
+  - name: bakeryMusic
+    _sounds: []
 --- !u!82 &318445917
 AudioSource:
   m_ObjectHideFlags: 0
@@ -804,7 +814,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7dcec02466708248ba0c26230450407, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
+  stationary: 0
   config: {fileID: 11400000, guid: 23cdc2dcbab034e48944542debb3464a, type: 2}
+  movementlock: 0
+  waypoints: []
 --- !u!114 &565336852
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -817,6 +830,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0ebfac38d30a824bae66095e893e824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  itemDrop: {fileID: 0}
   maxHealth: 3
   currentHealth: 0
 --- !u!1 &573800631
@@ -1281,6 +1295,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45b91b824f7c0fa47a8a0fa29cc0bd9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  pick: 0
   SceneName: Playtest1
   sceneController: {fileID: 86906709}
   x: 2
@@ -2464,53 +2479,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 901832695305781477, guid: 245184fd140e3034794fee550475ac2f, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2559815821891746709, guid: 245184fd140e3034794fee550475ac2f, type: 3}
-      propertyPath: m_Layer
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2559815821891746709, guid: 245184fd140e3034794fee550475ac2f, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
     - target: {fileID: 2656319801154447949, guid: 245184fd140e3034794fee550475ac2f, type: 3}
       propertyPath: m_Name
       value: DialogueCanvas
-      objectReference: {fileID: 0}
-    - target: {fileID: 2656319801154447949, guid: 245184fd140e3034794fee550475ac2f, type: 3}
-      propertyPath: m_Layer
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2656319801154447949, guid: 245184fd140e3034794fee550475ac2f, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
-    - target: {fileID: 3795165899029147370, guid: 245184fd140e3034794fee550475ac2f, type: 3}
-      propertyPath: m_Layer
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3795165899029147370, guid: 245184fd140e3034794fee550475ac2f, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
-    - target: {fileID: 3830093106375453369, guid: 245184fd140e3034794fee550475ac2f, type: 3}
-      propertyPath: m_Layer
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3830093106375453369, guid: 245184fd140e3034794fee550475ac2f, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
-    - target: {fileID: 6975362137009600887, guid: 245184fd140e3034794fee550475ac2f, type: 3}
-      propertyPath: m_Layer
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6975362137009600887, guid: 245184fd140e3034794fee550475ac2f, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8419554674286229975, guid: 245184fd140e3034794fee550475ac2f, type: 3}
       propertyPath: m_Pivot.x
@@ -2590,22 +2561,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8419554674286229975, guid: 245184fd140e3034794fee550475ac2f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8664240473250186689, guid: 245184fd140e3034794fee550475ac2f, type: 3}
-      propertyPath: m_fontSize
-      value: 47.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8664240473250186689, guid: 245184fd140e3034794fee550475ac2f, type: 3}
-      propertyPath: m_fontStyle
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8664240473250186689, guid: 245184fd140e3034794fee550475ac2f, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 47.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8664240473250186689, guid: 245184fd140e3034794fee550475ac2f, type: 3}
-      propertyPath: m_enableAutoSizing
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
