@@ -370,7 +370,7 @@ GameObject:
   - component: {fileID: 39786623}
   - component: {fileID: 39786622}
   - component: {fileID: 39786621}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: stairs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -509,7 +509,7 @@ GameObject:
   - component: {fileID: 121481153}
   - component: {fileID: 121481152}
   - component: {fileID: 121481151}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: stairs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -951,7 +951,7 @@ GameObject:
   - component: {fileID: 360376450}
   - component: {fileID: 360376449}
   - component: {fileID: 360376448}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: stairs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1090,7 +1090,7 @@ GameObject:
   - component: {fileID: 407576112}
   - component: {fileID: 407576111}
   - component: {fileID: 407576110}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: stairs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1747,7 +1747,7 @@ GameObject:
   - component: {fileID: 729078037}
   - component: {fileID: 729078036}
   - component: {fileID: 729078035}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: stairs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3257,11 +3257,11 @@ PrefabInstance:
       objectReference: {fileID: 849969048}
     - target: {fileID: 6037742812735990216, guid: 0dae294da1e4f454cb26d91a2095e2cd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.30218053
+      value: 1.4052043
       objectReference: {fileID: 0}
     - target: {fileID: 6037742812735990216, guid: 0dae294da1e4f454cb26d91a2095e2cd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.27052
+      value: 4.2687163
       objectReference: {fileID: 0}
     - target: {fileID: 6233080743285142932, guid: 0dae294da1e4f454cb26d91a2095e2cd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3889,7 +3889,7 @@ GameObject:
   - component: {fileID: 1596211932}
   - component: {fileID: 1596211931}
   - component: {fileID: 1596211930}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: stairs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4435,7 +4435,7 @@ GameObject:
   - component: {fileID: 1756709510}
   - component: {fileID: 1756709509}
   - component: {fileID: 1756709508}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: stairs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
