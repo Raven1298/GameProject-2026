@@ -36,10 +36,20 @@ public class PlayerHealth : MonoBehaviour
         {
             health -= damage;
         }
-        SoundManager.PlaySound(SoundType.playerHurt, .2f);
+        SoundManager.PlaySound(SoundType.playerHurt, .1f);
         if(health <= 0)
         {
             Destroy(gameObject);
         }
     }
+
+    public void Heal(int amount)
+    {
+        if(amount < (maxHealth - health ))
+        health += amount;
+        else
+        health = maxHealth;
+    }
+
+
 }

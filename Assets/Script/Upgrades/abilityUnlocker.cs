@@ -3,6 +3,7 @@ using UnityEngine;
 public class abilityUnlocker : MonoBehaviour
 {
     private bool unlockedDash = false;
+    private bool unlockedWallJump = false;
     private playerMovement player;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,6 +23,17 @@ public class abilityUnlocker : MonoBehaviour
         {
             player.hasDash = true;
             Debug.Log("Dash Presisted");
+        }
+
+        if(player != null && player.hasWallJump && !unlockedWallJump){
+            unlockedWallJump = true;
+            Debug.Log("Unlocked Wall Jump");
+        }
+
+        if(player != null && !player.hasWallJump && unlockedWallJump)
+        {
+            player.hasWallJump = true;
+            Debug.Log("Wall Jump Presisted");
         }
     }
 }

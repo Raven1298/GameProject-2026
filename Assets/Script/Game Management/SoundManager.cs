@@ -53,6 +53,11 @@ public class SoundManager : MonoBehaviour
     }
 #endif
 
+    public static void StopSound(SoundType sound)
+    {
+        instance.audioSource.Stop();
+    }
+
 }
 
 [Serializable]

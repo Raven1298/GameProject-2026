@@ -1,3 +1,4 @@
+using System.Drawing;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -7,6 +8,7 @@ using UnityEngine.UI;
 public class GameManager : MonoBehaviour
 {
     
+    //var list
     private GameObject Player;
     public bool map = false;
     private GameObject spawnedClone;
@@ -22,6 +24,8 @@ public class GameManager : MonoBehaviour
     int runSpeed;
     public string lastscene = "";
     public string currentScene;
+    public Vector2 playerSize = new Vector2(100f, 100f);
+    public Vector2 LastPos;
     
     public void Start()
     {
@@ -80,15 +84,27 @@ public class GameManager : MonoBehaviour
           move.dashSpeed = s;
          }
     }
-    public void ChangeJumpHeight(int j)
+    public void ChangeJumpHeight(int j, float gravity)
     {
         if(Player != null)
          {
           move = Player.GetComponent<playerMovement>();
           rb = Player.GetComponent<Rigidbody2D>();
           move.jumpForce = j;
-          rb.gravityScale = 2;
+          rb.gravityScale = gravity;
          } 
+    }
+
+    public void ChangeSize(float scale)
+    {
+        if(Player != null)
+        Player.transform.localScale = new Vector3(scale, scale, 1f);
+        else
+        {
+            FindPlayer();
+            if(Player!=null)
+                 Player.transform.localScale = new Vector3(scale, scale, 1f);
+        }
     }
     public void FindPlayer()
     {
@@ -119,6 +135,19 @@ public class GameManager : MonoBehaviour
         currentScene = SceneManager.GetActiveScene().name;
         return currentScene;
     }
+
+    public Vector2 GetLastPlayerPos()
+    {
+        return LastPos;
+    }
+
+    public void LastPlayerPos(Vector2 x)
+    {
+        LastPos = x;
+    }
+
+
+
 
     public float GetMove()
     {

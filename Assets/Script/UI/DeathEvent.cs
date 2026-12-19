@@ -12,6 +12,7 @@ public class DeathEvent : MonoBehaviour
     private GameObject player;
     private Rigidbody2D Rb;
     private BoxCollider2D Bc;
+    [SerializeField] private UIAnimation uiAnimation;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -24,6 +25,7 @@ public class DeathEvent : MonoBehaviour
         Bc = player.GetComponent<BoxCollider2D>();
         Bc.enabled = false;
         Rb.simulated = false;
+        uiAnimation.OpenWindow();
     }
 
     // Update is called once per frame

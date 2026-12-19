@@ -23,6 +23,26 @@ public class playerMovement : MonoBehaviour
     private float dashCooldown = 2.5f;
     public bool hasDash = false;
     private bool isBlocking = false;
+    public float jumpCD = 0.3f;
+    private float jumpTime;
+
+    private bool isWallSliding;
+    private float wallSlideSpeed = 2f;
+    
+    private bool isWallJumping;
+    private float wallJumpingDirection;
+    private float wallJumpTime = 0.2f;
+    private float wallJumpCounter;
+    private float wallJumpDuration = 0.4f;
+    private Vector2 wallJumpPower = new Vector2(4f, 12f);
+    public bool hasWallJump = false;
+
+    public SpriteRenderer sr;
+
+    
+    [SerializeField] private LayerMask wallLayer;
+    [SerializeField] private Transform WallCheck;
+    [SerializeField] private Transform WallCheck2;
 
     // Update is called once per frame
     void Update(){
@@ -65,6 +85,14 @@ public class playerMovement : MonoBehaviour
 
             xMovement = xMovement.normalized * Time.deltaTime * currentSpeed;
 
+            if (xMovement.x > 0) 
+            {
+                sr.flipX = false;
+            }
+            else if (xMovement.x < 0){
+                sr.flipX = true;        
+            }
+
             transform.position += new Vector3 (xMovement.x, 0, 0);
             //SoundManager.PlaySound(SoundType.movement, .2f);
         }
@@ -81,9 +109,10 @@ public class playerMovement : MonoBehaviour
         }
 
         //Jumping
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && !isBlocking){
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && !isBlocking && Time.time >= jumpTime){
             if(isGrounded()){
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+                jumpTime = Time.time + jumpCD;
             }
         }
 
@@ -91,8 +120,21 @@ public class playerMovement : MonoBehaviour
         {
             return Physics2D.OverlapCircle(GroundCheck.position, groundCheckRadius, groundLayer);
         }
+
+        if (hasWallJump)
+        {
+            WallSlide();
+            WallJump();
+        }
+       
     }
 
+    
+    private bool isGrounded()
+        {
+            return Physics2D.OverlapCircle(GroundCheck.position, groundCheckRadius, groundLayer);
+        }
+    
     private IEnumerator Dash()
     {
         canDash = false;
@@ -126,5 +168,80 @@ public class playerMovement : MonoBehaviour
             hasDash = true;
             Destroy(other.gameObject);
         }
+        if (other.gameObject.CompareTag("WallJumpPowerUp"))
+        {
+            hasWallJump = true;
+            Destroy(other.gameObject);
+        }
+        
     }
+    
+    
+    private bool isWall()
+    {
+        return (Physics2D.OverlapCircle(WallCheck.position, .2f, wallLayer)) || (Physics2D.OverlapCircle(WallCheck2.position, .2f, wallLayer));
+    }
+
+    private bool isWallRight()
+    {
+        return Physics2D.OverlapCircle(WallCheck.position, .2f, wallLayer);
+    }
+    private bool isWallLeft()
+    {
+        return Physics2D.OverlapCircle(WallCheck2.position, .2f, wallLayer);
+    }
+
+    private void WallSlide()
+    {
+        if (isWall() && !isGrounded() && (Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed || Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed))
+        {
+            isWallSliding = true;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Clamp(rb.linearVelocity.y, -wallSlideSpeed, float.MaxValue));
+        }
+        else
+        {
+            isWallSliding = false;
+        }
+        
+    }
+
+    private void WallJump()
+    {
+        if (isWallSliding)
+        {
+            isWallJumping  = false;
+            wallJumpingDirection = -transform.localScale.x;
+            wallJumpCounter = wallJumpTime;
+
+            CancelInvoke(nameof(stopWallJump));
+        }
+        else
+        {
+            wallJumpCounter -= Time.deltaTime;
+        }
+
+        if(Keyboard.current.spaceKey.wasPressedThisFrame && wallJumpCounter > 0f)
+        {
+            isWallJumping = true;
+            if((Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed) && isWallRight())
+            {
+                rb.linearVelocity = new Vector2(wallJumpingDirection * wallJumpPower.x, wallJumpPower.y);
+            }
+            else if((Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed) && isWallLeft())
+            {
+                rb.linearVelocity = new Vector2(-wallJumpingDirection * wallJumpPower.x, wallJumpPower.y);
+            }
+            wallJumpCounter = 0f;
+        }
+
+        
+
+        Invoke(nameof(stopWallJump), wallJumpDuration);
+    }
+
+    void stopWallJump()
+    {
+        isWallJumping = false;
+    }
+    
 }

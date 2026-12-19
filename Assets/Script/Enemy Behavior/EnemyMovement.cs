@@ -1,7 +1,9 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour{
+    public bool stationary;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     //Variables
     public int FacingDirections
@@ -36,6 +38,10 @@ public class EnemyMovement : MonoBehaviour{
     }
 
     public State CreatePatrolState (){
+
+        if (stationary){
+            return new IdleState(this);
+        }
         if (waypoints != null && waypoints.Length > 0){
             return new WaypointPatrolState(this, waypoints);
         }
@@ -47,7 +53,16 @@ public class EnemyMovement : MonoBehaviour{
     }
 
     private void Update() => StateMachine.CurrentState.Update();
-    private void FixedUpdate() => StateMachine.CurrentState?.FixedUpdate();
+
+    public bool movementlock;
+    private void FixedUpdate(){
+        if (movementlock){
+            rb.linearVelocity = new Vector2(0f, config.isFlying ? 0f : rb.linearVelocityY);
+            return;
+        }
+
+        StateMachine.CurrentState?.FixedUpdate();
+    }
 
     public void Flip()
     {
@@ -59,5 +74,7 @@ public class EnemyMovement : MonoBehaviour{
     }
 
     public Transform[] waypoints;
+
+  
 
 }

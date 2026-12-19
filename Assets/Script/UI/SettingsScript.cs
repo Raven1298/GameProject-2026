@@ -57,7 +57,7 @@ public class SettingsScript : MonoBehaviour
         if(HUD != null){HUD.ToggleHUDImages();}
 
         if(gameManager.lastscene !="")
-            sceneController.LoadScene(gameManager.lastscene);
+            sceneController.LoadScene(gameManager.lastscene, Mathf.CeilToInt(gameManager.GetLastPlayerPos().x), Mathf.CeilToInt(gameManager.GetLastPlayerPos().y));
         else
             sceneController.LoadScene("StartMenu");
     }
@@ -109,7 +109,7 @@ public class SettingsScript : MonoBehaviour
         Debug.Log("Not an Integer");
         v = 5;
         }
-        gameManager.ChangeJumpHeight(v);
+        gameManager.ChangeJumpHeight(v, 2);
     }
 
     private void updateAllSettings()

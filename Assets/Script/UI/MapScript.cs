@@ -6,12 +6,16 @@ public class MapScript : MonoBehaviour
     private GameManager gameManager;
     private string currentScene;
     [SerializeField] private GameObject PlayerIcon;
+    [SerializeField] private UIAnimation uiAnimation;
+
    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         gameManager = FindAnyObjectByType<GameManager>();
         currentScene = gameManager.GetCurrentScene();
+        uiAnimation.OpenWindow();
+        
         //PlayerIcon = GameObject.Find("");
         SetPlayerIcon(currentScene, PlayerIcon);
         
