@@ -11,7 +11,7 @@ public class DeathEvent : MonoBehaviour
     private GameManager gameManager;
     private GameObject player;
     private Rigidbody2D Rb;
-    private BoxCollider2D Bc;
+    private CapsuleCollider2D Bc;
     [SerializeField] private UIAnimation uiAnimation;
 
 
@@ -24,7 +24,7 @@ public class DeathEvent : MonoBehaviour
         if (player != null)   // #5: player can be missing
         {
             Rb = player.GetComponent<Rigidbody2D>();
-            Bc = player.GetComponent<BoxCollider2D>();
+            Bc = player.GetComponent<CapsuleCollider2D>();
             if (Bc != null) Bc.enabled = false;
             if (Rb != null) Rb.simulated = false;
         }
