@@ -1,0 +1,678 @@
+fileFormatVersion: 2
+guid: a4198a34114a24349a7e239bd295c68b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -955746906531735556
+    second: strawberryframe9_0
+  - first:
+      213: -269853849790490389
+    second: strawberryframe9_1
+  - first:
+      213: -8804974645053752851
+    second: strawberryframe9_2
+  - first:
+      213: 3290529018082657268
+    second: strawberryframe9_3
+  - first:
+      213: -1709665303438673226
+    second: strawberryframe9_4
+  - first:
+      213: 5898381059123541688
+    second: strawberryframe9_5
+  - first:
+      213: 2554416954425246715
+    second: strawberryframe9_6
+  - first:
+      213: 5409278274174758236
+    second: strawberryframe9_7
+  - first:
+      213: -2592907534850508803
+    second: strawberryframe9_8
+  - first:
+      213: 2609594109892426833
+    second: strawberryframe9_9
+  - first:
+      213: 8905585863088373977
+    second: strawberryframe9_10
+  - first:
+      213: -1070462975485403799
+    second: strawberryframe9_11
+  - first:
+      213: -8668409666364012615
+    second: strawberryframe9_12
+  - first:
+      213: 133100847345783221
+    second: strawberryframe9_13
+  - first:
+      213: 3891225302285426957
+    second: strawberryframe9_14
+  - first:
+      213: 1761397640487302095
+    second: strawberryframe9_15
+  - first:
+      213: -8989767652826497490
+    second: strawberryframe9_16
+  - first:
+      213: 7559110278303496501
+    second: strawberryframe9_17
+  - first:
+      213: -8735304271186883049
+    second: strawberryframe9_18
+  - first:
+      213: -8278128180413255758
+    second: strawberryframe9_19
+  - first:
+      213: -1550337969280703478
+    second: strawberryframe9_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: strawberryframe9_0
+      rect:
+        serializedVersion: 2
+        x: 2221
+        y: 3443
+        width: 1931
+        height: 1215
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf75ff490418cb2f0800000000000000
+      internalID: -955746906531735556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_1
+      rect:
+        serializedVersion: 2
+        x: 2320
+        y: 3047
+        width: 618
+        height: 554
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be857f57a59414cf0800000000000000
+      internalID: -269853849790490389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_2
+      rect:
+        serializedVersion: 2
+        x: 2854
+        y: 2533
+        width: 2193
+        height: 1920
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de9ff3906327ec580800000000000000
+      internalID: -8804974645053752851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_3
+      rect:
+        serializedVersion: 2
+        x: 4935
+        y: 3577
+        width: 182
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f38eed35be4aad20800000000000000
+      internalID: 3290529018082657268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_4
+      rect:
+        serializedVersion: 2
+        x: 4964
+        y: 3570
+        width: 126
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ba3ab7f67c0648e0800000000000000
+      internalID: -1709665303438673226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_5
+      rect:
+        serializedVersion: 2
+        x: 5002
+        y: 3542
+        width: 87
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b673f282524bd150800000000000000
+      internalID: 5898381059123541688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_6
+      rect:
+        serializedVersion: 2
+        x: 2213
+        y: 2151
+        width: 1741
+        height: 1293
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf380c8afac137320800000000000000
+      internalID: 2554416954425246715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_7
+      rect:
+        serializedVersion: 2
+        x: 4846
+        y: 3085
+        width: 257
+        height: 324
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5dac674eed911b40800000000000000
+      internalID: 5409278274174758236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_8
+      rect:
+        serializedVersion: 2
+        x: 5087
+        y: 3408
+        width: 11
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df73dc9b554240cd0800000000000000
+      internalID: -2592907534850508803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_9
+      rect:
+        serializedVersion: 2
+        x: 4284
+        y: 2494
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15cf6184404273420800000000000000
+      internalID: 2609594109892426833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_10
+      rect:
+        serializedVersion: 2
+        x: 4311
+        y: 2170
+        width: 557
+        height: 694
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d08f1e982ff69b70800000000000000
+      internalID: 8905585863088373977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_11
+      rect:
+        serializedVersion: 2
+        x: 4233
+        y: 2449
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d1cf86893f421f0800000000000000
+      internalID: -1070462975485403799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_12
+      rect:
+        serializedVersion: 2
+        x: 4216
+        y: 2436
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b78fcce55f93b780800000000000000
+      internalID: -8668409666364012615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_13
+      rect:
+        serializedVersion: 2
+        x: 4170
+        y: 2407
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b15955f38ed8d100800000000000000
+      internalID: 133100847345783221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_14
+      rect:
+        serializedVersion: 2
+        x: 4186
+        y: 2415
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d012cbbbbc8600630800000000000000
+      internalID: 3891225302285426957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_15
+      rect:
+        serializedVersion: 2
+        x: 4136
+        y: 2392
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc3f47d52ddb17810800000000000000
+      internalID: 1761397640487302095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_16
+      rect:
+        serializedVersion: 2
+        x: 4145
+        y: 2396
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2ebaf713fded3380800000000000000
+      internalID: -8989767652826497490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_17
+      rect:
+        serializedVersion: 2
+        x: 3990
+        y: 2363
+        width: 132
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 539b84c8fba57e860800000000000000
+      internalID: 7559110278303496501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_18
+      rect:
+        serializedVersion: 2
+        x: 4121
+        y: 2386
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71e04f60c07f5c680800000000000000
+      internalID: -8735304271186883049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_19
+      rect:
+        serializedVersion: 2
+        x: 3891
+        y: 2147
+        width: 294
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bf2151874e2e1d80800000000000000
+      internalID: -8278128180413255758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberryframe9_20
+      rect:
+        serializedVersion: 2
+        x: 4184
+        y: 2150
+        width: 127
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a04293bb4d71c7ae0800000000000000
+      internalID: -1550337969280703478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      strawberryframe9_0: -955746906531735556
+      strawberryframe9_1: -269853849790490389
+      strawberryframe9_10: 8905585863088373977
+      strawberryframe9_11: -1070462975485403799
+      strawberryframe9_12: -8668409666364012615
+      strawberryframe9_13: 133100847345783221
+      strawberryframe9_14: 3891225302285426957
+      strawberryframe9_15: 1761397640487302095
+      strawberryframe9_16: -8989767652826497490
+      strawberryframe9_17: 7559110278303496501
+      strawberryframe9_18: -8735304271186883049
+      strawberryframe9_19: -8278128180413255758
+      strawberryframe9_2: -8804974645053752851
+      strawberryframe9_20: -1550337969280703478
+      strawberryframe9_3: 3290529018082657268
+      strawberryframe9_4: -1709665303438673226
+      strawberryframe9_5: 5898381059123541688
+      strawberryframe9_6: 2554416954425246715
+      strawberryframe9_7: 5409278274174758236
+      strawberryframe9_8: -2592907534850508803
+      strawberryframe9_9: 2609594109892426833
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
