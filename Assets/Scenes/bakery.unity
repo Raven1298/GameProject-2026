@@ -381,7 +381,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 392823135}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: b68cd29fb9eeb5344b08dd4e26a5c5b2, type: 2}
   m_CullingMode: 0
@@ -839,6 +839,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1904741282010121033, guid: 07ca043746361634aa4bd82b9f22f430, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1904741282010121033, guid: 07ca043746361634aa4bd82b9f22f430, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: b6d8e02837842d94db234f0c4331f0f1, type: 2}
@@ -1049,7 +1053,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9020637172914550091, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
       propertyPath: runSpeed
-      value: 0.3
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 9020637172914550091, guid: 8e56576c11af9ba4282293fd952cddd8, type: 3}
       propertyPath: jumpForce
@@ -1775,11 +1779,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6037742812735990216, guid: 0dae294da1e4f454cb26d91a2095e2cd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.653366
+      value: 6.824911
       objectReference: {fileID: 0}
     - target: {fileID: 6037742812735990216, guid: 0dae294da1e4f454cb26d91a2095e2cd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.48905003
+      value: 0.49258006
       objectReference: {fileID: 0}
     - target: {fileID: 6233080743285142932, guid: 0dae294da1e4f454cb26d91a2095e2cd, type: 3}
       propertyPath: m_LocalPosition.x

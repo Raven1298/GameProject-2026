@@ -3317,8 +3317,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.08545685, y: 0.053887367}
-  m_Size: {x: 6.562851, y: 7.303423}
+  m_Offset: {x: -3.311493, y: 2.8303552}
+  m_Size: {x: 13.014923, y: 13.014923}
   m_Direction: 0
 --- !u!50 &967855132
 Rigidbody2D:
