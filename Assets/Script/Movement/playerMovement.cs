@@ -15,6 +15,7 @@ public class playerMovement : MonoBehaviour
     public Transform GroundCheck;
     public float groundCheckRadius;
     public LayerMask groundLayer;
+    private Animator anim;
 
     private bool canDash = true;
     private bool isDashing;
@@ -44,6 +45,9 @@ public class playerMovement : MonoBehaviour
     [SerializeField] private Transform WallCheck;
     [SerializeField] private Transform WallCheck2;
 
+    void Awake(){
+      anim = GetComponentInChildren<Animator>();  
+    }
     // Update is called once per frame
     void Update(){
 
@@ -92,6 +96,8 @@ public class playerMovement : MonoBehaviour
             else if (xMovement.x < 0){
                 sr.flipX = true;        
             }
+
+            if (anim) anim.SetBool("isWalking", xMovement.x != 0);
 
             transform.position += new Vector3 (xMovement.x, 0, 0);
             //SoundManager.PlaySound(SoundType.movement, .2f);

@@ -7,17 +7,19 @@ public class enemyRangedAttack : MonoBehaviour
     public Transform launchPoint;
     public float attackRange = 10f;
     public float attackCooldown = 2f;
-    public float windUp = .3f; //pause before the shot
-    public float recovery = .4f; // pause after the shot
+    public float windUp = .5f; //pause before the shot
+    public float recovery = .5f; // pause after the shot
     private float cooldownTimer;
     private Transform player;
     private EnemyMovement movement;
+    private Animator anim;
     private bool isShooting;
     public float pauseTime = 0.5f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     void Awake(){
         movement = GetComponent<EnemyMovement>();
+        anim = GetComponentInChildren<Animator>();
     }
     void Start()
     {
@@ -48,6 +50,8 @@ public class enemyRangedAttack : MonoBehaviour
 
         isShooting = true;
         movement.movementlock = true;
+
+        if (anim) anim.SetTrigger("Shoot");
 
         yield return new WaitForSeconds(windUp);
         Shoot();
